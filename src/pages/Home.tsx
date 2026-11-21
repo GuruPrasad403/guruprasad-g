@@ -473,6 +473,8 @@ export default function Home() {
         out(lsOutput(target!, node));
         return;
       }
+      case "back":
+        return runCmd("cd ..");
       case "cd": {
         if (!arg || arg === "~") {
           cwdRef.current = [];
@@ -639,7 +641,30 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const CHIPS = ["help", "ls", "cat about.txt", "projects", "skills", "gallery", "hackathons", "certifications", "experience", "contact", "resume"];
+  /* Bottom bar is directory-aware: it lists whatever lives in the folder you
+     are currently in, plus back/home navigation when you are inside one. */
+  const cwdNode = nodeAt(cwd);
+  const dirEntries =
+    cwdNode && cwdNode.type === "dir"
+      ? Object.entries(cwdNode.children).sort(([an, a], [bn, b]) => {
+          const da = a.type === "dir" ? 0 : 1;
+          const db = b.type === "dir" ? 0 : 1;
+          return da - db || an.localeCompare(bn);
+        })
+      : [];
+
+  const openEntry = (name: string, node: FSNode) => {
+    if (node.type === "dir") {
+      execRef.current(`cd ${name}`);
+      execRef.current("ls");
+    } else if (node.type === "image") {
+      execRef.current(`view ${name}`);
+    } else if (node.type === "link") {
+      execRef.current(`open ${name}`);
+    } else {
+      execRef.current(`cat ${name}`);
+    }
+  };
 
   return (
     <div className="flex h-[100dvh] flex-col bg-[#050505] p-2 sm:p-4">
@@ -670,17 +695,53 @@ export default function Home() {
           ))}
         </div>
 
-        {/* quick commands */}
-        <div className="flex shrink-0 flex-wrap gap-2 border-t border-[#2a2a2a] bg-[#101010] px-3 py-2 sm:px-5">
-          {CHIPS.map((c) => (
+        {/* directory-aware bottom bar */}
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#2a2a2a] bg-[#101010] px-3 py-2 sm:px-5">
+          <span className="text-[11px] text-[#666] sm:text-xs">{pathStr}:</span>
+          {cwd.length > 0 && (
+            <>
+              <button
+                onClick={() => {
+                  execRef.current("cd ..");
+                  execRef.current("ls");
+                }}
+                className="border border-[#4ade80] px-2.5 py-1 text-[11px] font-semibold text-[#4ade80] transition-colors hover:bg-[#4ade80] hover:text-black sm:text-xs"
+              >
+                ← back
+              </button>
+              <button
+                onClick={() => {
+                  execRef.current("cd ~");
+                  execRef.current("ls");
+                }}
+                className="border border-[#2a2a2a] px-2.5 py-1 text-[11px] text-[#9fb89f] transition-colors hover:border-[#4ade80] hover:text-[#e6e6e6] sm:text-xs"
+              >
+                ⌂ home
+              </button>
+            </>
+          )}
+          {dirEntries.map(([name, node]) => (
             <button
-              key={c}
-              onClick={() => execRef.current(c)}
-              className="border border-[#2a2a2a] px-2.5 py-1 text-[11px] text-[#9fb89f] transition-colors hover:border-[#4ade80] hover:text-[#e6e6e6] sm:text-xs"
+              key={name}
+              onClick={() => openEntry(name, node)}
+              className={`border px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${
+                node.type === "dir"
+                  ? "border-[#2a2a2a] font-bold text-[#5b8def] hover:border-[#5b8def]"
+                  : node.type === "image"
+                    ? "border-[#2a2a2a] text-[#c586c0] hover:border-[#c586c0]"
+                    : "border-[#2a2a2a] text-[#9fb89f] hover:border-[#4ade80] hover:text-[#e6e6e6]"
+              }`}
             >
-              $ {c}
+              {name}
+              {node.type === "dir" ? "/" : ""}
             </button>
           ))}
+          <button
+            onClick={() => execRef.current("help")}
+            className="ml-auto border border-[#2a2a2a] px-2.5 py-1 text-[11px] text-[#9fb89f] transition-colors hover:border-[#4ade80] hover:text-[#e6e6e6] sm:text-xs"
+          >
+            $ help
+          </button>
         </div>
 
         {/* input */}
