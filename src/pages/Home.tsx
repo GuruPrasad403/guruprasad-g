@@ -639,7 +639,7 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const CHIPS = ["help", "ls", "cat about.txt", "projects", "skills", "gallery", "experience", "contact", "resume"];
+  const CHIPS = ["help", "ls", "cat about.txt", "projects", "skills", "gallery", "hackathons", "certifications", "experience", "contact", "resume"];
 
   return (
     <div className="flex h-[100dvh] flex-col bg-[#050505] p-2 sm:p-4">
