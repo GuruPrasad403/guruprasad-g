@@ -50,13 +50,13 @@ function projectFile(p: (typeof portfolioData.projects)[number]): FSNode {
         </ul>
         <p className="mt-2">
           github:{" "}
-          <a className="text-[#22d3ee] underline" href={p.githubUrl} target="_blank" rel="noreferrer">
+          <a className="term-link text-[#22d3ee] underline" href={p.githubUrl} target="_blank" rel="noreferrer">
             {p.githubUrl}
           </a>
           {p.liveUrl && p.liveUrl !== "#" && (
             <>
               {"  "}live:{" "}
-              <a className="text-[#22d3ee] underline" href={p.liveUrl} target="_blank" rel="noreferrer">
+              <a className="term-link text-[#22d3ee] underline" href={p.liveUrl} target="_blank" rel="noreferrer">
                 {p.liveUrl}
               </a>
             </>
@@ -127,7 +127,7 @@ const FS: FSNode = {
               {portfolioData.aemProjects.map((a) => (
                 <p key={a.id} className="mt-1">
                   {a.url ? (
-                    <a className="text-[#22d3ee] underline" href={a.url} target="_blank" rel="noreferrer">
+                    <a className="term-link text-[#22d3ee] underline" href={a.url} target="_blank" rel="noreferrer">
                       {a.title}
                     </a>
                   ) : (
@@ -161,18 +161,18 @@ const FS: FSNode = {
                   <img
                     src={h.image}
                     alt={h.title}
-                    className="mt-3 max-h-64 border border-[#333]"
+                    className="term-img mt-3 max-h-64"
                     loading="lazy"
                   />
                 )}
                 <p className="mt-2 flex gap-4">
                   {h.githubUrl && (
-                    <a className="text-[#22d3ee] underline" href={h.githubUrl} target="_blank" rel="noreferrer">
+                    <a className="term-link text-[#22d3ee] underline" href={h.githubUrl} target="_blank" rel="noreferrer">
                       [github]
                     </a>
                   )}
                   {h.videoUrl && (
-                    <a className="text-[#22d3ee] underline" href={h.videoUrl} target="_blank" rel="noreferrer">
+                    <a className="term-link text-[#22d3ee] underline" href={h.videoUrl} target="_blank" rel="noreferrer">
                       [demo video]
                     </a>
                   )}
@@ -208,7 +208,7 @@ const FS: FSNode = {
                   issuer: {c.issuer} · date: {c.date}
                 </p>
                 {c.image && (
-                  <img src={c.image} alt={c.title} className="mt-3 max-h-80 border border-[#333]" loading="lazy" />
+                  <img src={c.image} alt={c.title} className="term-img mt-3 max-h-80" loading="lazy" />
                 )}
               </div>
             ),
@@ -238,20 +238,20 @@ const FS: FSNode = {
         <div>
           <p>
             email →{" "}
-            <a className="text-[#22d3ee] underline" href={`mailto:${info.email}`}>
+            <a className="term-link text-[#22d3ee] underline" href={`mailto:${info.email}`}>
               {info.email}
             </a>
           </p>
           <p>phone → {info.phone}</p>
           <p>
             github →{" "}
-            <a className="text-[#22d3ee] underline" href={info.github} target="_blank" rel="noreferrer">
+            <a className="term-link text-[#22d3ee] underline" href={info.github} target="_blank" rel="noreferrer">
               github.com/GuruPrasad403
             </a>
           </p>
           <p>
             linkedin →{" "}
-            <a className="text-[#22d3ee] underline" href={info.linkedin} target="_blank" rel="noreferrer">
+            <a className="term-link text-[#22d3ee] underline" href={info.linkedin} target="_blank" rel="noreferrer">
               linkedin.com/in/guruprasad-g-react
             </a>
           </p>
@@ -332,7 +332,7 @@ export default function Home() {
 
   const renderImage = (node: Extract<FSNode, { type: "image" }>, name: string) => (
     <figure>
-      <img src={node.src} alt={name} className="max-h-72 border border-[#333]" loading="lazy" />
+      <img src={node.src} alt={name} className="term-img max-h-72" loading="lazy" />
       <figcaption className="mt-1 text-[#888]">
         {name} — {node.caption}
       </figcaption>
@@ -353,7 +353,7 @@ export default function Home() {
             return (
               <button
                 key={name}
-                className="font-bold text-[#5b8def] hover:underline"
+                className="font-bold text-[#5b8def] transition-colors hover:text-[#8db1f5] hover:underline"
                 onClick={() => {
                   runCmd(`cd ${name}`);
                   runCmd("ls");
@@ -364,18 +364,18 @@ export default function Home() {
             );
           if (child.type === "image")
             return (
-              <button key={name} className="text-[#c586c0] hover:underline" onClick={() => runCmd(`view ${name}`)}>
+              <button key={name} className="text-[#c586c0] transition-colors hover:text-[#dda5d8] hover:underline" onClick={() => runCmd(`view ${name}`)}>
                 {name}
               </button>
             );
           if (child.type === "link")
             return (
-              <button key={name} className="text-[#e6e6e6] hover:underline" onClick={() => runCmd(`open ${name}`)}>
+              <button key={name} className="text-[#e6e6e6] transition-colors hover:text-white hover:underline" onClick={() => runCmd(`open ${name}`)}>
                 {name}
               </button>
             );
           return (
-            <button key={name} className="text-[#e6e6e6] hover:underline" onClick={() => runCmd(`cat ${name}`)}>
+            <button key={name} className="text-[#e6e6e6] transition-colors hover:text-white hover:underline" onClick={() => runCmd(`cat ${name}`)}>
               {name}
             </button>
           );
@@ -433,7 +433,7 @@ export default function Home() {
         ];
         out(
           <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
-            <pre className="leading-tight text-[#4ade80]">{NEOFETCH_ART.join("\n")}</pre>
+            <pre className="term-glow leading-tight text-[#4ade80]">{NEOFETCH_ART.join("\n")}</pre>
             <div>
               <p>
                 <span className="font-bold text-[#4ade80]">guruprasad@ubuntu</span>
@@ -597,7 +597,7 @@ export default function Home() {
           out(
             <p>
               [sudo] permission granted. ✅ Reach me at{" "}
-              <a className="text-[#22d3ee] underline" href={`mailto:${info.email}`}>
+              <a className="term-link text-[#22d3ee] underline" href={`mailto:${info.email}`}>
                 {info.email}
               </a>{" "}
               — I reply fast.
@@ -667,27 +667,27 @@ export default function Home() {
   };
 
   return (
-    <div className="flex h-[100dvh] flex-col bg-[#050505] p-2 sm:p-4">
-      <div className="term-scanlines mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden border border-[#2a2a2a] bg-[#0c0c0c] shadow-[0_0_80px_rgba(74,222,128,0.07)]">
+    <div className="flex h-[100dvh] flex-col bg-[#04070a] p-2 sm:p-4">
+      <div className="term-window term-scanlines mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden border border-[#26362b] bg-[#0b0f0d]">
         {/* VM window chrome */}
-        <header className="flex shrink-0 items-center gap-3 border-b border-[#2a2a2a] bg-[#161616] px-4 py-2.5">
+        <header className="flex shrink-0 items-center gap-3 border-b border-[#223528] bg-gradient-to-b from-[#171c19] to-[#10130f] px-4 py-3">
           <span className="flex gap-2">
-            <i className="block h-3 w-3 rounded-full bg-[#ff5f57]" />
-            <i className="block h-3 w-3 rounded-full bg-[#febc2e]" />
-            <i className="block h-3 w-3 rounded-full bg-[#28c840]" />
+            <i className="block h-3 w-3 rounded-full bg-[#ff5f57] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
+            <i className="block h-3 w-3 rounded-full bg-[#febc2e] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
+            <i className="block h-3 w-3 rounded-full bg-[#28c840] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
           </span>
-          <span className="truncate text-xs text-[#999]">
+          <span className="truncate text-xs font-medium tracking-wide text-[#a7b8ab]">
             guruprasad@ubuntu: {pathStr} — bash
           </span>
-          <span className="ml-auto hidden shrink-0 text-[11px] text-[#4ade80] sm:block">
-            ● VM running
+          <span className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full border border-[#223528] bg-[#0a0e0b] px-2.5 py-1 text-[11px] text-[#4ade80] sm:flex">
+            <span className="term-vm-dot">●</span> VM running
           </span>
         </header>
 
         {/* scrollback */}
         <div
           ref={scrollRef}
-          className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4 text-[12.5px] leading-relaxed text-[#c9d1c9] sm:px-5 sm:text-[13.5px]"
+          className="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-3.5 py-5 text-[12.5px] leading-[1.75] text-[#ccd8cd] sm:px-6 sm:text-[13.5px]"
           onClick={() => inputRef.current?.focus()}
         >
           {lines.map((l) => (
@@ -696,8 +696,8 @@ export default function Home() {
         </div>
 
         {/* directory-aware bottom bar */}
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#2a2a2a] bg-[#101010] px-3 py-2 sm:px-5">
-          <span className="text-[11px] text-[#666] sm:text-xs">{pathStr}:</span>
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#223528] bg-[#0d100e] px-3.5 py-2.5 sm:px-6">
+          <span className="text-[11px] font-medium tracking-wide text-[#71856f] sm:text-xs">{pathStr}:</span>
           {cwd.length > 0 && (
             <>
               <button
@@ -705,7 +705,7 @@ export default function Home() {
                   execRef.current("cd ..");
                   execRef.current("ls");
                 }}
-                className="border border-[#4ade80] px-2.5 py-1 text-[11px] font-semibold text-[#4ade80] transition-colors hover:bg-[#4ade80] hover:text-black sm:text-xs"
+                className="term-chip border border-[#4ade80]/70 bg-[rgba(74,222,128,0.06)] px-3 py-1 text-[11px] font-semibold text-[#4ade80] hover:bg-[#4ade80] hover:text-black sm:text-xs"
               >
                 ← back
               </button>
@@ -714,7 +714,7 @@ export default function Home() {
                   execRef.current("cd ~");
                   execRef.current("ls");
                 }}
-                className="border border-[#2a2a2a] px-2.5 py-1 text-[11px] text-[#9fb89f] transition-colors hover:border-[#4ade80] hover:text-[#e6e6e6] sm:text-xs"
+                className="term-chip border border-[#2b3a2f] bg-white/[0.02] px-3 py-1 text-[11px] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6] sm:text-xs"
               >
                 ⌂ home
               </button>
@@ -724,12 +724,12 @@ export default function Home() {
             <button
               key={name}
               onClick={() => openEntry(name, node)}
-              className={`border px-2.5 py-1 text-[11px] transition-colors sm:text-xs ${
+              className={`term-chip border px-3 py-1 text-[11px] sm:text-xs ${
                 node.type === "dir"
-                  ? "border-[#2a2a2a] font-bold text-[#5b8def] hover:border-[#5b8def]"
+                  ? "border-[#2b3a2f] bg-white/[0.02] font-bold text-[#5b8def] hover:border-[#5b8def]/80 hover:bg-[rgba(91,141,239,0.12)]"
                   : node.type === "image"
-                    ? "border-[#2a2a2a] text-[#c586c0] hover:border-[#c586c0]"
-                    : "border-[#2a2a2a] text-[#9fb89f] hover:border-[#4ade80] hover:text-[#e6e6e6]"
+                    ? "border-[#2b3a2f] bg-white/[0.02] text-[#c586c0] hover:border-[#c586c0]/80 hover:bg-[rgba(197,134,192,0.12)]"
+                    : "border-[#2b3a2f] bg-white/[0.02] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6]"
               }`}
             >
               {name}
@@ -738,7 +738,7 @@ export default function Home() {
           ))}
           <button
             onClick={() => execRef.current("help")}
-            className="ml-auto border border-[#2a2a2a] px-2.5 py-1 text-[11px] text-[#9fb89f] transition-colors hover:border-[#4ade80] hover:text-[#e6e6e6] sm:text-xs"
+            className="term-chip ml-auto border border-[#2b3a2f] bg-white/[0.02] px-3 py-1 text-[11px] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6] sm:text-xs"
           >
             $ help
           </button>
@@ -746,7 +746,7 @@ export default function Home() {
 
         {/* input */}
         <form
-          className="flex shrink-0 items-center gap-2 border-t border-[#2a2a2a] bg-[#0c0c0c] px-3 py-3 sm:px-5"
+          className="flex shrink-0 items-center gap-2 border-t border-[#223528] bg-[#0a0d0b] px-3.5 py-3 transition-[border-color,box-shadow,background-color] duration-300 focus-within:border-[#22c55e]/50 focus-within:bg-[#0a100b] focus-within:shadow-[0_-12px_32px_-16px_rgba(74,222,128,0.25)] sm:px-6"
           onSubmit={(e) => {
             e.preventDefault();
             const v = value;
@@ -789,7 +789,7 @@ export default function Home() {
           />
         </form>
       </div>
-      <p className="mx-auto w-full max-w-6xl pt-2 text-center text-[11px] text-[#555]">
+      <p className="mx-auto w-full max-w-6xl pt-2.5 text-center text-[11px] tracking-wide text-[#5f7263]">
         © 2026 Guruprasad G · guruprasad@ubuntu — no GUI was harmed in the making of this
         portfolio
       </p>
