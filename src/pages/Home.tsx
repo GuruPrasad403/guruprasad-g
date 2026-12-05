@@ -18,8 +18,6 @@ import {
   X,
 } from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
-import { profilePhotoDataUri } from "../assets/profilePhoto";
-import { hack0to100_1, hack0to100_2, hack0to100_3 } from "../assets/hackGallery";
 
 const info = portfolioData.personalInfo;
 
@@ -98,12 +96,6 @@ const NAV = [
   { label: "Certifications", href: "#certifications" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
-];
-
-const GALLERY = [
-  { src: hack0to100_1, caption: "locked in — code on both screens" },
-  { src: hack0to100_2, caption: "team.exe — building together" },
-  { src: hack0to100_3, caption: "0 to 100 — shipped under deadline" },
 ];
 
 export default function Home() {
@@ -283,17 +275,15 @@ export default function Home() {
           <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
             <div className="relative">
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 via-accent-deep/20 to-gold/25 blur-xl" />
-              <img
-                src={profilePhotoDataUri}
-                alt="Guruprasad G"
-                className="relative aspect-[4/5] w-full rounded-[2rem] border border-line object-cover shadow-2xl"
-              />
-              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-ink-950/80 px-4 py-3 backdrop-blur-md">
-                <p className="font-display text-sm font-bold text-white">
+              <div className="relative flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[2rem] border border-line bg-gradient-to-br from-accent-dark/50 via-ink-900 to-ink-950 shadow-2xl">
+                <span className="flex h-36 w-36 items-center justify-center rounded-full bg-gradient-to-br from-accent-deep via-accent to-gold font-display text-6xl font-extrabold text-white shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)] ring-4 ring-white/10 sm:h-44 sm:w-44 sm:text-7xl">
+                  GG
+                </span>
+                <p className="font-display mt-8 px-6 text-center text-base font-bold text-white">
                   {info.title} · {info.company}
                 </p>
-                <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-muted">
-                  <Sparkles className="h-3.5 w-3.5 text-gold" /> {info.leadership}
+                <p className="mt-2 inline-flex items-center gap-1.5 px-6 text-center text-sm text-muted">
+                  <Sparkles className="h-4 w-4 shrink-0 text-gold" /> {info.leadership}
                 </p>
               </div>
             </div>
@@ -535,14 +525,6 @@ export default function Home() {
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {portfolioData.education.hackathons.map((h) => (
               <Reveal key={h.id} className="card flex flex-col overflow-hidden">
-                {h.image && (
-                  <img
-                    src={h.image}
-                    alt={h.title}
-                    loading="lazy"
-                    className="h-44 w-full object-cover"
-                  />
-                )}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="font-display text-lg font-bold leading-snug text-white">
                     {h.title}
@@ -588,26 +570,6 @@ export default function Home() {
             ))}
           </div>
 
-          {/* gallery */}
-          <Reveal className="mt-14 text-center">
-            <h3 className="font-display text-2xl font-bold text-white">From the 0 to 100 Hackathon</h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm text-muted">
-              0 to 100 Online Global Hackathon — two developers, two laptops, one deadline:
-            </p>
-          </Reveal>
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
-            {GALLERY.map((g) => (
-              <Reveal key={g.caption} className="card overflow-hidden">
-                <img
-                  src={g.src}
-                  alt={g.caption}
-                  loading="lazy"
-                  className="h-56 w-full object-cover"
-                />
-                <p className="px-5 py-4 text-sm text-muted">{g.caption}</p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 

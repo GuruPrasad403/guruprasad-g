@@ -306,7 +306,6 @@ export const portfolioData = {
         result: "2nd Runner Up (3rd Place)",
         prize: "₹10,000 Cash Prize",
         description: "Engineered a high-performance frontend architecture under strict hackathon deadlines, winning 2nd Runner Up against competitive teams.",
-        image: "/images/hackathon_runnerup.jpg",
         githubUrl: "https://github.com/GuruPrasad403/SYC/tree/final/frontend"
       },
       {
@@ -315,7 +314,6 @@ export const portfolioData = {
         location: "Virtual / Remote",
         result: "Participant & Platform Builder",
         description: "Developed a full-fledged web platform prototype. Successfully showcased project architecture via video demonstration.",
-        image: "/images/online_hackathon.jpg",
         videoUrl: "https://drive.google.com/file/d/1apOVKJo9psfQpZHeILxfTpNUOUb3WeZ4/view?usp=sharing"
       },
       {
@@ -324,7 +322,6 @@ export const portfolioData = {
         location: "BGS College of Engineering and Technology, Bengaluru",
         result: "National Level Participant & Vidyaloop Builder",
         description: "Engineered 'Vidyaloop' at BGSCET National Hackathon—an interactive educational platform enabling teachers to upload video lectures paired with automated transcripts.",
-        image: "/images/vidyaloop_hack.jpg",
         githubUrl: "https://github.com/pittiprince/Vidyaloop_hack"
       }
     ]
