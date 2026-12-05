@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import { Code, Server, Wrench, ShieldCheck } from "lucide-react";
 import Reveal3D from "../ui/Reveal3D";
@@ -17,7 +17,7 @@ export default function Skills() {
     return <Wrench className="w-5 h-5 text-emerald-400" />;
   };
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -26,7 +26,7 @@ export default function Skills() {
     },
   };
 
-  const cardVariants = {
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 48, rotateX: -16, scale: 0.96, transformPerspective: 1100 },
     visible: {
       opacity: 1,

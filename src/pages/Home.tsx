@@ -1,798 +1,816 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  Check,
+  Download,
+  ExternalLink,
+  GraduationCap,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  Sparkles,
+  Trophy,
+  X,
+} from "lucide-react";
 import { portfolioData } from "../data/portfolioData";
+import { profilePhotoDataUri } from "../assets/profilePhoto";
 import { hack0to100_1, hack0to100_2, hack0to100_3 } from "../assets/hackGallery";
-
-/* ------------------------------ virtual FS -------------------------------- */
-
-type FSNode =
-  | { type: "dir"; children: Record<string, FSNode> }
-  | { type: "file"; render: () => ReactNode }
-  | { type: "image"; src: string; caption: string }
-  | { type: "link"; url: string; label: string };
 
 const info = portfolioData.personalInfo;
 
-function bar(level: number) {
-  const filled = Math.round(level / 5);
-  return "█".repeat(filled) + "░".repeat(20 - filled);
+/* ------------------------------ brand icons ------------------------------- */
+
+function GithubIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28 1.06.78 2.14 0 1.54-.01 1.08-.01 2.18 0 .21.14.46.8.38A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
 }
 
-function skillFile(group: (typeof portfolioData.skills)[number]): FSNode {
-  return {
-    type: "file",
-    render: () => (
-      <div>
-        {group.skills.map((s) => (
-          <p key={s.name}>
-            <span className="text-[#e6e6e6]">{s.name.padEnd(28, " ")}</span>
-            <span className="text-[#4ade80]">{bar(s.level)}</span>{" "}
-            <span className="text-[#888]">{s.level}%</span>
-          </p>
-        ))}
-      </div>
-    ),
-  };
+function LinkedinIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z" />
+    </svg>
+  );
 }
 
-function projectFile(p: (typeof portfolioData.projects)[number]): FSNode {
-  return {
-    type: "file",
-    render: () => (
-      <div className="max-w-3xl">
-        <p className="font-bold text-[#e6e6e6]"># {p.title}</p>
-        <p className="mt-1">{p.longDescription}</p>
-        <p className="mt-2 text-[#fbbf24]">tech: {p.techStack.join(" · ")}</p>
-        <ul className="mt-2">
-          {p.features.map((f, i) => (
-            <li key={i}>- {f}</li>
-          ))}
-        </ul>
-        <p className="mt-2">
-          github:{" "}
-          <a className="term-link text-[#22d3ee] underline" href={p.githubUrl} target="_blank" rel="noreferrer">
-            {p.githubUrl}
-          </a>
-          {p.liveUrl && p.liveUrl !== "#" && (
-            <>
-              {"  "}live:{" "}
-              <a className="term-link text-[#22d3ee] underline" href={p.liveUrl} target="_blank" rel="noreferrer">
-                {p.liveUrl}
-              </a>
-            </>
-          )}
-        </p>
-      </div>
-    ),
-  };
-}
+/* ------------------------------- reveal ----------------------------------- */
 
-const FS: FSNode = {
-  type: "dir",
-  children: {
-    "about.txt": {
-      type: "file",
-      render: () => (
-        <div className="max-w-3xl space-y-2">
-          <p>{info.bio}</p>
-          <p className="text-[#888]">
-            stack_of_choice = React · Node.js · TypeScript · MongoDB · AEM · GenAI tooling
-          </p>
-        </div>
-      ),
-    },
-    skills: {
-      type: "dir",
-      children: {
-        "frontend.txt": skillFile(portfolioData.skills[0]),
-        "backend.txt": skillFile(portfolioData.skills[1]),
-        "enterprise-ai.txt": skillFile(portfolioData.skills[2]),
+function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            obs.unobserve(e.target);
+          }
+        });
       },
-    },
-    "experience.log": {
-      type: "file",
-      render: () => (
-        <div className="space-y-4">
-          {portfolioData.experience.map((e) => (
-            <div key={e.id}>
-              <p>
-                <span className="text-[#fbbf24]">[{e.period}]</span>{" "}
-                <span className="font-bold text-[#e6e6e6]">{e.role}</span>{" "}
-                <span className="text-[#888]">@ {e.company}</span>
-              </p>
-              {e.achievements.map((a, i) => (
-                <p key={i} className="pl-4">
-                  <span className="text-[#4ade80]">→</span> {a}
+      { threshold: 0.08 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function SectionHeading({
+  kicker,
+  title,
+  sub,
+}: {
+  kicker: string;
+  title: string;
+  sub?: string;
+}) {
+  return (
+    <Reveal className="mx-auto max-w-2xl text-center">
+      <p className="section-kicker">{kicker}</p>
+      <h2 className="section-title">{title}</h2>
+      {sub && <p className="mt-4 text-base leading-relaxed text-muted">{sub}</p>}
+    </Reveal>
+  );
+}
+
+/* --------------------------------- page ----------------------------------- */
+
+const NAV = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Hackathons", href: "#hackathons" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Education", href: "#education" },
+  { label: "Contact", href: "#contact" },
+];
+
+const GALLERY = [
+  { src: hack0to100_1, caption: "locked in — code on both screens" },
+  { src: hack0to100_2, caption: "team.exe — building together" },
+  { src: hack0to100_3, caption: "0 to 100 — shipped under deadline" },
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <div className="min-h-screen">
+      {/* ------------------------------- header ------------------------------ */}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "border-b border-line bg-ink-950/90 shadow-[0_10px_36px_-16px_rgba(0,0,0,0.8)] backdrop-blur-md"
+            : "bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-4 px-4 sm:px-6">
+          <a href="#home" className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-deep to-accent font-display text-sm font-extrabold text-white shadow-lg">
+              GG
+            </span>
+            <span className="font-display text-base font-bold tracking-tight text-white">
+              Guruprasad G
+            </span>
+          </a>
+
+          <nav className="ml-auto hidden items-center gap-1 lg:flex">
+            {NAV.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-white"
+              >
+                {n.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-2 lg:ml-4">
+            <a
+              href={info.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent/60 hover:text-white sm:flex"
+            >
+              <GithubIcon className="h-4.5 w-4.5" />
+            </a>
+            <a
+              href={info.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent/60 hover:text-white sm:flex"
+            >
+              <LinkedinIcon className="h-4.5 w-4.5" />
+            </a>
+            <a
+              href={info.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="hidden items-center gap-2 rounded-full bg-accent-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent md:inline-flex"
+            >
+              <Download className="h-4 w-4" /> Resume
+            </a>
+            <button
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-paper lg:hidden"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {menuOpen && (
+          <nav className="border-t border-line bg-ink-950/95 px-4 py-3 backdrop-blur-md lg:hidden">
+            {NAV.map((n) => (
+              <a
+                key={n.href}
+                href={n.href}
+                onClick={() => setMenuOpen(false)}
+                className="block rounded-xl px-3 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-white/5"
+              >
+                {n.label}
+              </a>
+            ))}
+            <a
+              href={info.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-2 flex items-center gap-2 rounded-xl bg-accent-deep px-3 py-2.5 text-sm font-semibold text-white"
+            >
+              <Download className="h-4 w-4" /> Download Resume
+            </a>
+          </nav>
+        )}
+      </header>
+
+      {/* -------------------------------- hero ------------------------------- */}
+      <section id="home" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-accent-dark/25 via-transparent to-transparent" />
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.25fr_1fr]">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-semibold text-emerald-300">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+              Open to new opportunities
+            </span>
+            <h1 className="font-display mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
+              Guruprasad G
+            </h1>
+            <p className="mt-4 bg-gradient-to-r from-accent to-gold bg-clip-text text-xl font-semibold text-transparent sm:text-2xl">
+              {info.headline}
+            </p>
+            <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-muted">
+              <span className="inline-flex items-center gap-1.5">
+                <Briefcase className="h-4 w-4 text-accent" />
+                {info.title} at {info.company} · AI Champion
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-accent" />
+                Ballari, Karnataka, India
+              </span>
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn-primary">
+                View Projects <ArrowRight className="h-4 w-4" />
+              </a>
+              <a href="#contact" className="btn-ghost">
+                Contact Me
+              </a>
+              <a
+                href={info.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-ghost"
+              >
+                <Download className="h-4 w-4" /> Resume
+              </a>
+            </div>
+            <div className="mt-8 flex items-center gap-3">
+              <a
+                href={info.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub — github.com/GuruPrasad403"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-white"
+              >
+                <GithubIcon />
+              </a>
+              <a
+                href={info.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn — linkedin.com/in/guruprasad-g-react"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-white"
+              >
+                <LinkedinIcon />
+              </a>
+              <a
+                href={`mailto:${info.email}`}
+                aria-label={`Email — ${info.email}`}
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-all hover:-translate-y-0.5 hover:border-accent/60 hover:text-white"
+              >
+                <Mail className="h-5 w-5" />
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-accent/40 via-accent-deep/20 to-gold/25 blur-xl" />
+              <img
+                src={profilePhotoDataUri}
+                alt="Guruprasad G"
+                className="relative aspect-[4/5] w-full rounded-[2rem] border border-line object-cover shadow-2xl"
+              />
+              <div className="absolute bottom-4 left-4 right-4 rounded-2xl border border-white/10 bg-ink-950/80 px-4 py-3 backdrop-blur-md">
+                <p className="font-display text-sm font-bold text-white">
+                  {info.title} · {info.company}
                 </p>
+                <p className="mt-0.5 inline-flex items-center gap-1.5 text-xs text-muted">
+                  <Sparkles className="h-3.5 w-3.5 text-gold" /> {info.leadership}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* -------------------------------- about ------------------------------ */}
+      <section id="about" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <SectionHeading kicker="About" title="About Me" />
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
+            <Reveal className="card p-7 sm:p-9">
+              <p className="text-base leading-[1.85] text-paper/90">{info.bio}</p>
+              <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-muted">
+                Stack of choice
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {["React", "Node.js", "TypeScript", "MongoDB", "AEM", "GenAI tooling"].map(
+                  (s) => (
+                    <span key={s} className="chip !px-3.5 !py-1.5 !text-sm !text-paper">
+                      {s}
+                    </span>
+                  )
+                )}
+              </div>
+            </Reveal>
+            <div className="grid gap-4">
+              <Reveal className="card p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                  Current Role
+                </p>
+                <p className="font-display mt-2 text-lg font-bold text-white">{info.title}</p>
+                <p className="mt-1 text-sm text-muted">{info.company}</p>
+              </Reveal>
+              <Reveal className="card p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                  Leadership
+                </p>
+                <p className="font-display mt-2 text-lg font-bold text-white">{info.leadership}</p>
+                <p className="mt-1 text-sm text-muted">
+                  Mentoring 30+ employees monthly on practical AI adoption.
+                </p>
+              </Reveal>
+              <Reveal className="card p-6">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-accent">
+                  Location
+                </p>
+                <p className="font-display mt-2 inline-flex items-center gap-2 text-lg font-bold text-white">
+                  <MapPin className="h-5 w-5 text-accent" /> {info.location}
+                </p>
+                <p className="mt-1 text-sm text-muted">Karnataka, India</p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* -------------------------------- skills ----------------------------- */}
+      <section id="skills" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Skills"
+            title="What I Work With"
+            sub="The technologies I use every day to build enterprise web experiences and full-stack products."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {portfolioData.skills.map((group) => (
+              <Reveal key={group.category} className="card p-7">
+                <h3 className="font-display text-lg font-bold text-white">{group.category}</h3>
+                <div className="mt-6 space-y-5">
+                  {group.skills.map((s) => (
+                    <div key={s.name}>
+                      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                        <span className="text-sm font-medium text-paper">{s.name}</span>
+                        <span className="text-xs font-semibold text-accent">{s.level}%</span>
+                      </div>
+                      <div className="skill-track">
+                        <div className="skill-fill" style={{ width: `${s.level}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mt-8 text-center">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted">
+              Full toolbox
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {portfolioData.techStack.map((t) => (
+                <span key={t} className="chip !px-3.5 !py-1.5 !text-sm">
+                  {t}
+                </span>
               ))}
             </div>
-          ))}
+          </Reveal>
         </div>
-      ),
-    },
-    projects: {
-      type: "dir",
-      children: {
-        "banner-tool.md": projectFile(portfolioData.projects[0]),
-        "second-brain.md": projectFile(portfolioData.projects[1]),
-        "wealthflow.md": projectFile(portfolioData.projects[2]),
-        "carebot.md": projectFile(portfolioData.projects[3]),
-        "aem-projects.txt": {
-          type: "file",
-          render: () => (
-            <div>
-              <p className="text-[#888]">
+      </section>
+
+      {/* ----------------------------- experience ---------------------------- */}
+      <section id="experience" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <SectionHeading kicker="Experience" title="My Journey So Far" />
+          <div className="relative mt-14 space-y-8 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-line sm:before:left-[9px]">
+            {portfolioData.experience.map((e) => (
+              <Reveal key={e.id} className="relative pl-10 sm:pl-12">
+                <span className="absolute left-0 top-7 h-[15px] w-[15px] rounded-full border-[3px] border-accent bg-ink-950 sm:h-[19px] sm:w-[19px]" />
+                <article className="card p-7 sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-display text-xl font-bold text-white">{e.role}</h3>
+                      <p className="mt-1 font-medium text-accent">{e.company}</p>
+                    </div>
+                    <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+                      {e.period}
+                    </span>
+                  </div>
+                  <ul className="mt-5 space-y-2.5">
+                    {e.achievements.map((a, i) => (
+                      <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                        <span>{a}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------ projects ----------------------------- */}
+      <section id="projects" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Projects"
+            title="Things I've Built"
+            sub="Full-stack products and tools — from enterprise QA automation to AI-powered apps."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {portfolioData.projects.map((p) => (
+              <Reveal key={p.id} className="card flex flex-col overflow-hidden">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  loading="lazy"
+                  className="h-48 w-full object-cover"
+                />
+                <div className="flex flex-1 flex-col p-7">
+                  <h3 className="font-display text-xl font-bold text-white">{p.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{p.longDescription}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {p.techStack.map((t) => (
+                      <span key={t} className="chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <ul className="mt-5 space-y-2">
+                    {p.features.map((f, i) => (
+                      <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    <a
+                      href={p.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm font-semibold text-paper transition-colors hover:border-accent/60 hover:text-white"
+                    >
+                      <GithubIcon className="h-4 w-4" /> GitHub
+                    </a>
+                    {p.liveUrl && p.liveUrl !== "#" && (
+                      <a
+                        href={p.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-accent-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent"
+                      >
+                        <ExternalLink className="h-4 w-4" /> Live Demo
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* AEM production work */}
+          <Reveal className="mt-14">
+            <div className="text-center">
+              <p className="section-kicker">At Indegene</p>
+              <h3 className="font-display mt-3 text-2xl font-bold text-white sm:text-3xl">
+                Production AEM Work
+              </h3>
+              <p className="mx-auto mt-3 max-w-xl text-sm text-muted">
                 Production AEM sites I build and maintain at Indegene:
               </p>
-              {portfolioData.aemProjects.map((a) => (
-                <p key={a.id} className="mt-1">
-                  {a.url ? (
-                    <a className="term-link text-[#22d3ee] underline" href={a.url} target="_blank" rel="noreferrer">
-                      {a.title}
-                    </a>
-                  ) : (
-                    <span className="text-[#e6e6e6]">{a.title}</span>
-                  )}{" "}
-                  <span className="text-[#888]">— {a.description}</span>
-                </p>
-              ))}
             </div>
-          ),
-        },
-      },
-    },
-    hackathons: {
-      type: "dir",
-      children: Object.fromEntries(
-        portfolioData.education.hackathons.map((h) => [
-          h.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt",
-          {
-            type: "file",
-            render: () => (
-              <div className="max-w-3xl">
-                <p className="font-bold text-[#e6e6e6]">{h.title}</p>
-                <p className="text-[#fbbf24]">
-                  {h.result}
-                  {h.prize ? ` · ${h.prize}` : ""}
-                </p>
-                <p className="text-[#888]">{h.location}</p>
-                <p className="mt-1">{h.description}</p>
+          </Reveal>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {portfolioData.aemProjects.map((a) => (
+              <Reveal key={a.id} className="card p-6">
+                {a.url ? (
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-1.5 font-display text-lg font-bold text-white transition-colors hover:text-accent"
+                  >
+                    {a.title}
+                    <ArrowUpRight className="h-4 w-4 text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                ) : (
+                  <h4 className="font-display text-lg font-bold text-white">{a.title}</h4>
+                )}
+                {a.domain && <p className="mt-1 text-xs font-medium text-accent">{a.domain}</p>}
+                <p className="mt-2.5 text-sm leading-relaxed text-muted">{a.description}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ----------------------------- hackathons ---------------------------- */}
+      <section id="hackathons" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Hackathons"
+            title="Built Under Deadline"
+            sub="Hackathons where I shipped real products against the clock."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {portfolioData.education.hackathons.map((h) => (
+              <Reveal key={h.id} className="card flex flex-col overflow-hidden">
                 {h.image && (
                   <img
                     src={h.image}
                     alt={h.title}
-                    className="term-img mt-3 max-h-64"
                     loading="lazy"
+                    className="h-44 w-full object-cover"
                   />
                 )}
-                <p className="mt-2 flex gap-4">
-                  {h.githubUrl && (
-                    <a className="term-link text-[#22d3ee] underline" href={h.githubUrl} target="_blank" rel="noreferrer">
-                      [github]
-                    </a>
-                  )}
-                  {h.videoUrl && (
-                    <a className="term-link text-[#22d3ee] underline" href={h.videoUrl} target="_blank" rel="noreferrer">
-                      [demo video]
-                    </a>
-                  )}
-                </p>
-              </div>
-            ),
-          } as FSNode,
-        ])
-      ),
-    },
-    gallery: {
-      type: "dir",
-      children: {
-        "img_01.jpg": { type: "image", src: hack0to100_1, caption: "locked in — code on both screens" },
-        "img_02.jpg": { type: "image", src: hack0to100_2, caption: "team.exe — building together" },
-        "img_03.jpg": { type: "image", src: hack0to100_3, caption: "0 to 100 — shipped under deadline" },
-      },
-    },
-    certifications: {
-      type: "dir",
-      children: Object.fromEntries(
-        portfolioData.certifications.map((c) => [
-          c.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".txt",
-          {
-            type: "file",
-            render: () => (
-              <div className="max-w-3xl">
-                <p>
-                  <span className="text-[#4ade80]">✓</span>{" "}
-                  <span className="font-bold text-[#e6e6e6]">{c.title}</span>
-                </p>
-                <p className="text-[#888]">
-                  issuer: {c.issuer} · date: {c.date}
-                </p>
-                {c.image && (
-                  <img src={c.image} alt={c.title} className="term-img mt-3 max-h-80" loading="lazy" />
-                )}
-              </div>
-            ),
-          } as FSNode,
-        ])
-      ),
-    },
-    "education.txt": {
-      type: "file",
-      render: () => (
-        <div className="max-w-3xl space-y-2">
-          <p>
-            <span className="text-[#e6e6e6]">{portfolioData.education.degree}</span> —{" "}
-            {portfolioData.education.institution} ({portfolioData.education.period})
-          </p>
-          <p className="text-[#888]">{portfolioData.education.concurrentWork}</p>
-          <p>
-            Currently pursuing <span className="text-[#e6e6e6]">MCA (2025–27)</span> —
-            Bangalore University, VSIMS Bengaluru.
-          </p>
-        </div>
-      ),
-    },
-    "contact.sh": {
-      type: "file",
-      render: () => (
-        <div>
-          <p>
-            email →{" "}
-            <a className="term-link text-[#22d3ee] underline" href={`mailto:${info.email}`}>
-              {info.email}
-            </a>
-          </p>
-          <p>phone → {info.phone}</p>
-          <p>
-            github →{" "}
-            <a className="term-link text-[#22d3ee] underline" href={info.github} target="_blank" rel="noreferrer">
-              github.com/GuruPrasad403
-            </a>
-          </p>
-          <p>
-            linkedin →{" "}
-            <a className="term-link text-[#22d3ee] underline" href={info.linkedin} target="_blank" rel="noreferrer">
-              linkedin.com/in/guruprasad-g-react
-            </a>
-          </p>
-          <p className="mt-2 text-[#888]"># fastest way to reach me: email or LinkedIn. I reply fast.</p>
-        </div>
-      ),
-    },
-    "resume.pdf": { type: "link", url: info.resumeUrl, label: "Guruprasad_G.pdf" },
-  },
-};
-
-/* ------------------------------ shell bits -------------------------------- */
-
-function Prompt({ path }: { path: string }) {
-  return (
-    <span className="shrink-0">
-      <span className="font-bold text-[#4ade80]">guruprasad@ubuntu</span>
-      <span className="text-[#e6e6e6]">:</span>
-      <span className="font-bold text-[#5b8def]">{path}</span>
-      <span className="text-[#e6e6e6]">$</span>
-    </span>
-  );
-}
-
-type Line = { id: number; node: ReactNode };
-
-const NEOFETCH_ART = [
-  " ██████╗  ██████╗ ",
-  "██╔════╝ ██╔════╝ ",
-  "██║  ███╗██║  ███╗",
-  "██║   ██║██║   ██║",
-  "╚██████╔╝╚██████╔╝",
-  " ╚═════╝  ╚═════╝ ",
-];
-
-/* --------------------------------- shell ---------------------------------- */
-
-export default function Home() {
-  const [lines, setLines] = useState<Line[]>([]);
-  const [value, setValue] = useState("");
-  const [cwd, setCwd] = useState<string[]>([]);
-  const cwdRef = useRef<string[]>([]);
-  const idRef = useRef(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const historyRef = useRef<string[]>([]);
-  const histIdxRef = useRef(-1);
-  const bootedRef = useRef(false);
-
-  const pathStr = "~" + (cwd.length ? "/" + cwd.join("/") : "");
-
-  const push = (node: ReactNode) =>
-    setLines((prev) => [...prev.slice(-300), { id: idRef.current++, node }]);
-
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [lines]);
-
-  const nodeAt = (path: string[]): FSNode | null => {
-    let node: FSNode = FS;
-    for (const seg of path) {
-      if (node.type !== "dir" || !node.children[seg]) return null;
-      node = node.children[seg];
-    }
-    return node;
-  };
-
-  const resolve = (raw: string): string[] | null => {
-    let parts = raw.replace(/^~\/?/, "").split("/").filter(Boolean);
-    let base: string[] = raw.startsWith("~") || raw.startsWith("/") ? [] : [...cwdRef.current];
-    for (const p of parts) {
-      if (p === ".") continue;
-      if (p === "..") base.pop();
-      else base.push(p);
-    }
-    return base;
-  };
-
-  const renderImage = (node: Extract<FSNode, { type: "image" }>, name: string) => (
-    <figure>
-      <img src={node.src} alt={name} className="term-img max-h-72" loading="lazy" />
-      <figcaption className="mt-1 text-[#888]">
-        {name} — {node.caption}
-      </figcaption>
-    </figure>
-  );
-
-  const lsOutput = (path: string[], node: Extract<FSNode, { type: "dir" }>) => {
-    const names = Object.keys(node.children).sort((a, b) => {
-      const da = node.children[a].type === "dir" ? 0 : 1;
-      const db = node.children[b].type === "dir" ? 0 : 1;
-      return da - db || a.localeCompare(b);
-    });
-    return (
-      <p className="flex flex-wrap gap-x-5 gap-y-1">
-        {names.map((name) => {
-          const child = node.children[name];
-          if (child.type === "dir")
-            return (
-              <button
-                key={name}
-                className="font-bold text-[#5b8def] transition-colors hover:text-[#8db1f5] hover:underline"
-                onClick={() => {
-                  runCmd(`cd ${name}`);
-                  runCmd("ls");
-                }}
-              >
-                {name}/
-              </button>
-            );
-          if (child.type === "image")
-            return (
-              <button key={name} className="text-[#c586c0] transition-colors hover:text-[#dda5d8] hover:underline" onClick={() => runCmd(`view ${name}`)}>
-                {name}
-              </button>
-            );
-          if (child.type === "link")
-            return (
-              <button key={name} className="text-[#e6e6e6] transition-colors hover:text-white hover:underline" onClick={() => runCmd(`open ${name}`)}>
-                {name}
-              </button>
-            );
-          return (
-            <button key={name} className="text-[#e6e6e6] transition-colors hover:text-white hover:underline" onClick={() => runCmd(`cat ${name}`)}>
-              {name}
-            </button>
-          );
-        })}
-      </p>
-    );
-  };
-
-  function runCmd(rawInput: string) {
-    const raw = rawInput.trim();
-    push(
-      <p>
-        <Prompt path={"~" + (cwdRef.current.length ? "/" + cwdRef.current.join("/") : "")} />{" "}
-        <span className="text-[#e6e6e6]">{raw}</span>
-      </p>
-    );
-    if (!raw) return;
-
-    const tokens = raw.replace(/^\.\//, "").split(/\s+/);
-    const cmd = tokens[0].toLowerCase();
-    const arg = tokens.slice(1).join(" ");
-
-    const err = (msg: string) => push(<p className="text-[#f87171]">{msg}</p>);
-    const out = (node: ReactNode) => push(<div>{node}</div>);
-
-    switch (cmd) {
-      case "clear":
-        setLines([]);
-        return;
-      case "pwd":
-        out(<p>/home/guruprasad{cwdRef.current.length ? "/" + cwdRef.current.join("/") : ""}</p>);
-        return;
-      case "whoami":
-        out(
-          <div>
-            <p className="font-bold text-[#e6e6e6]">guruprasad-g</p>
-            <p>{info.headline}</p>
-            <p>
-              {info.title} @ {info.company} · AI Champion · {info.location}
-            </p>
-            <p className="text-[#4ade80]">status: open to new opportunities</p>
-          </div>
-        );
-        return;
-      case "neofetch": {
-        const rows: [string, string][] = [
-          ["OS", "Portfolio Linux 24.04 LTS x86_64"],
-          ["Host", "Indegene Limited (virtual dev machine)"],
-          ["Role", `${info.title} · AI Champion`],
-          ["Shell", "bash 5.2 (powered by React)"],
-          ["Stack", "React · Node.js · TypeScript · MongoDB · AEM"],
-          ["Uptime", "3 years of building for the web"],
-          ["Location", "Ballari, Karnataka, India"],
-          ["Contact", info.email],
-        ];
-        out(
-          <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
-            <pre className="term-glow leading-tight text-[#4ade80]">{NEOFETCH_ART.join("\n")}</pre>
-            <div>
-              <p>
-                <span className="font-bold text-[#4ade80]">guruprasad@ubuntu</span>
-              </p>
-              <p className="text-[#888]">-----------------</p>
-              {rows.map(([k, v]) => (
-                <p key={k}>
-                  <span className="font-bold text-[#4ade80]">{k}</span>: {v}
-                </p>
-              ))}
-            </div>
-          </div>
-        );
-        return;
-      }
-      case "help":
-        out(
-          <div>
-            <p>GNU bash — portfolio edition. Commands:</p>
-            <p className="text-[#888]">
-              ls · cd &lt;dir&gt; · cat &lt;file&gt; · view &lt;photo&gt; · open
-              &lt;file&gt; · pwd · whoami · neofetch · clear
-            </p>
-            <p className="text-[#888]">
-              shortcuts: about · skills · projects · gallery · experience ·
-              certifications · contact · resume · github · linkedin
-            </p>
-            <p className="text-[#888]">Tip: files and folders above are clickable.</p>
-          </div>
-        );
-        return;
-      case "ls": {
-        const target = arg ? resolve(arg) : cwdRef.current;
-        const node = target ? nodeAt(target) : null;
-        if (!node) return err(`ls: cannot access '${arg}': No such file or directory`);
-        if (node.type !== "dir") return err(`ls: cannot list '${arg}': Not a directory`);
-        out(lsOutput(target!, node));
-        return;
-      }
-      case "back":
-        return runCmd("cd ..");
-      case "cd": {
-        if (!arg || arg === "~") {
-          cwdRef.current = [];
-          setCwd([]);
-          return;
-        }
-        const target = resolve(arg);
-        const node = target ? nodeAt(target) : null;
-        if (!node) return err(`bash: cd: ${arg}: No such file or directory`);
-        if (node.type !== "dir") return err(`bash: cd: ${arg}: Not a directory`);
-        cwdRef.current = target!;
-        setCwd(target!);
-        return;
-      }
-      case "cat":
-      case "view":
-      case "open": {
-        if (!arg) return err(`${cmd}: missing file operand`);
-        const target = resolve(arg);
-        const node = target ? nodeAt(target) : null;
-        if (!node) return err(`${cmd}: ${arg}: No such file or directory`);
-        if (node.type === "dir") return err(`${cmd}: ${arg}: Is a directory — try 'ls ${arg}'`);
-        if (node.type === "image") {
-          out(renderImage(node, arg.split("/").pop()!));
-          return;
-        }
-        if (node.type === "link") {
-          window.open(node.url, "_blank");
-          out(<p>Opening {node.label}…</p>);
-          return;
-        }
-        if (cmd === "open") {
-          out(node.render());
-          return;
-        }
-        out(node.render());
-        return;
-      }
-      case "gallery":
-        out(
-          <div>
-            <p className="text-[#888]">
-              0 to 100 Online Global Hackathon — two developers, two laptops, one deadline:
-            </p>
-            <div className="mt-2 flex flex-wrap gap-4">
-              {Object.entries(
-                (nodeAt(["gallery"]) as Extract<FSNode, { type: "dir" }>).children
-              ).map(([name, n]) =>
-                n.type === "image" ? <div key={name}>{renderImage(n, name)}</div> : null
-              )}
-            </div>
-          </div>
-        );
-        return;
-      case "about":
-        return runCmd("cat ~/about.txt");
-      case "skills":
-        out(
-          <div>
-            {portfolioData.skills.map((g) => (
-              <div key={g.category} className="mb-2">
-                <p className="text-[#22d3ee]">{g.category}:</p>
-                {g.skills.map((s) => (
-                  <p key={s.name} className="pl-4">
-                    <span className="text-[#e6e6e6]">{s.name.padEnd(28, " ")}</span>
-                    <span className="text-[#4ade80]">{bar(s.level)}</span>{" "}
-                    <span className="text-[#888]">{s.level}%</span>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className="font-display text-lg font-bold leading-snug text-white">
+                    {h.title}
+                  </h3>
+                  <p className="mt-3 inline-flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent">
+                      <Trophy className="h-3.5 w-3.5" /> {h.result}
+                    </span>
+                    {h.prize && (
+                      <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold text-gold">
+                        {h.prize}
+                      </span>
+                    )}
                   </p>
-                ))}
-              </div>
+                  <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-muted">
+                    <MapPin className="h-3.5 w-3.5" /> {h.location}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{h.description}</p>
+                  <div className="mt-auto flex flex-wrap gap-4 pt-5">
+                    {h.githubUrl && (
+                      <a
+                        href={h.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white"
+                      >
+                        <GithubIcon className="h-4 w-4" /> GitHub
+                      </a>
+                    )}
+                    {h.videoUrl && (
+                      <a
+                        href={h.videoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white"
+                      >
+                        <ExternalLink className="h-4 w-4" /> Demo Video
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
-        );
-        return;
-      case "projects":
-        cwdRef.current = ["projects"];
-        setCwd(["projects"]);
-        return runCmd("ls");
-      case "experience":
-        return runCmd("cat ~/experience.log");
-      case "certifications":
-        cwdRef.current = ["certifications"];
-        setCwd(["certifications"]);
-        return runCmd("ls");
-      case "contact":
-        return runCmd("cat ~/contact.sh");
-      case "education":
-        return runCmd("cat ~/education.txt");
-      case "hackathons":
-        cwdRef.current = ["hackathons"];
-        setCwd(["hackathons"]);
-        return runCmd("ls");
-      case "resume":
-        window.open(info.resumeUrl, "_blank");
-        out(<p>Opening resume — Guruprasad_G.pdf…</p>);
-        return;
-      case "github":
-        window.open(info.github, "_blank");
-        out(<p>Opening {info.github}…</p>);
-        return;
-      case "linkedin":
-        window.open(info.linkedin, "_blank");
-        out(<p>Opening {info.linkedin}…</p>);
-        return;
-      case "email":
-        window.location.href = `mailto:${info.email}`;
-        out(<p>Opening mail to {info.email}…</p>);
-        return;
-      case "date":
-        out(<p>{new Date().toString()}</p>);
-        return;
-      case "echo":
-        out(<p>{arg}</p>);
-        return;
-      case "exit":
-        out(<p>logout… just kidding. This portfolio never logs out. 😄</p>);
-        return;
-      case "sudo":
-        if (arg.toLowerCase().startsWith("hire")) {
-          out(
-            <p>
-              [sudo] permission granted. ✅ Reach me at{" "}
-              <a className="term-link text-[#22d3ee] underline" href={`mailto:${info.email}`}>
-                {info.email}
-              </a>{" "}
-              — I reply fast.
+
+          {/* gallery */}
+          <Reveal className="mt-14 text-center">
+            <h3 className="font-display text-2xl font-bold text-white">From the 0 to 100 Hackathon</h3>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-muted">
+              0 to 100 Online Global Hackathon — two developers, two laptops, one deadline:
             </p>
-          );
-        } else {
-          out(<p>guruprasad is already root here. Try 'sudo hire-me'.</p>);
-        }
-        return;
-      default:
-        err(`bash: ${cmd}: command not found — type 'help'`);
-    }
-  }
-
-  const execRef = useRef(runCmd);
-  execRef.current = runCmd;
-
-  useEffect(() => {
-    if (bootedRef.current) return;
-    bootedRef.current = true;
-    push(<p className="text-[#888]">Ubuntu 24.04.1 LTS (GNU/Linux 6.8.0-45-generic x86_64)</p>);
-    push(
-      <p className="text-[#888]">
-        Last login: Sat Nov 21 18:15:04 IST 2026 from Ballari, Karnataka
-      </p>
-    );
-    push(
-      <p className="text-[#888]">
-        Welcome to Guruprasad's machine. Everything here is a real, working shell — explore
-        it like a VM.
-      </p>
-    );
-    execRef.current("whoami");
-    execRef.current("neofetch");
-    execRef.current("ls");
-    push(
-      <p className="text-[#888]">
-        Type <span className="text-[#e6e6e6]">help</span> to explore, or tap a command below.
-      </p>
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  /* Bottom bar is directory-aware: it lists whatever lives in the folder you
-     are currently in, plus back/home navigation when you are inside one. */
-  const cwdNode = nodeAt(cwd);
-  const dirEntries =
-    cwdNode && cwdNode.type === "dir"
-      ? Object.entries(cwdNode.children).sort(([an, a], [bn, b]) => {
-          const da = a.type === "dir" ? 0 : 1;
-          const db = b.type === "dir" ? 0 : 1;
-          return da - db || an.localeCompare(bn);
-        })
-      : [];
-
-  const openEntry = (name: string, node: FSNode) => {
-    if (node.type === "dir") {
-      execRef.current(`cd ${name}`);
-      execRef.current("ls");
-    } else if (node.type === "image") {
-      execRef.current(`view ${name}`);
-    } else if (node.type === "link") {
-      execRef.current(`open ${name}`);
-    } else {
-      execRef.current(`cat ${name}`);
-    }
-  };
-
-  return (
-    <div className="flex h-[100dvh] flex-col bg-[#04070a] p-2 sm:p-4">
-      <div className="term-window term-scanlines mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col overflow-hidden border border-[#26362b] bg-[#0b0f0d]">
-        {/* VM window chrome */}
-        <header className="flex shrink-0 items-center gap-3 border-b border-[#223528] bg-gradient-to-b from-[#171c19] to-[#10130f] px-4 py-3">
-          <span className="flex gap-2">
-            <i className="block h-3 w-3 rounded-full bg-[#ff5f57] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
-            <i className="block h-3 w-3 rounded-full bg-[#febc2e] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
-            <i className="block h-3 w-3 rounded-full bg-[#28c840] shadow-[inset_0_-1px_2px_rgba(0,0,0,0.45)] ring-1 ring-black/50" />
-          </span>
-          <span className="truncate text-xs font-medium tracking-wide text-[#a7b8ab]">
-            guruprasad@ubuntu: {pathStr} — bash
-          </span>
-          <span className="ml-auto hidden shrink-0 items-center gap-1.5 rounded-full border border-[#223528] bg-[#0a0e0b] px-2.5 py-1 text-[11px] text-[#4ade80] sm:flex">
-            <span className="term-vm-dot">●</span> VM running
-          </span>
-        </header>
-
-        {/* scrollback */}
-        <div
-          ref={scrollRef}
-          className="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-3.5 py-5 text-[12.5px] leading-[1.75] text-[#ccd8cd] sm:px-6 sm:text-[13.5px]"
-          onClick={() => inputRef.current?.focus()}
-        >
-          {lines.map((l) => (
-            <div key={l.id}>{l.node}</div>
-          ))}
+          </Reveal>
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            {GALLERY.map((g) => (
+              <Reveal key={g.caption} className="card overflow-hidden">
+                <img
+                  src={g.src}
+                  alt={g.caption}
+                  loading="lazy"
+                  className="h-56 w-full object-cover"
+                />
+                <p className="px-5 py-4 text-sm text-muted">{g.caption}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* directory-aware bottom bar */}
-        <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-[#223528] bg-[#0d100e] px-3.5 py-2.5 sm:px-6">
-          <span className="text-[11px] font-medium tracking-wide text-[#71856f] sm:text-xs">{pathStr}:</span>
-          {cwd.length > 0 && (
-            <>
-              <button
-                onClick={() => {
-                  execRef.current("cd ..");
-                  execRef.current("ls");
-                }}
-                className="term-chip border border-[#4ade80]/70 bg-[rgba(74,222,128,0.06)] px-3 py-1 text-[11px] font-semibold text-[#4ade80] hover:bg-[#4ade80] hover:text-black sm:text-xs"
-              >
-                ← back
-              </button>
-              <button
-                onClick={() => {
-                  execRef.current("cd ~");
-                  execRef.current("ls");
-                }}
-                className="term-chip border border-[#2b3a2f] bg-white/[0.02] px-3 py-1 text-[11px] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6] sm:text-xs"
-              >
-                ⌂ home
-              </button>
-            </>
-          )}
-          {dirEntries.map(([name, node]) => (
-            <button
-              key={name}
-              onClick={() => openEntry(name, node)}
-              className={`term-chip border px-3 py-1 text-[11px] sm:text-xs ${
-                node.type === "dir"
-                  ? "border-[#2b3a2f] bg-white/[0.02] font-bold text-[#5b8def] hover:border-[#5b8def]/80 hover:bg-[rgba(91,141,239,0.12)]"
-                  : node.type === "image"
-                    ? "border-[#2b3a2f] bg-white/[0.02] text-[#c586c0] hover:border-[#c586c0]/80 hover:bg-[rgba(197,134,192,0.12)]"
-                    : "border-[#2b3a2f] bg-white/[0.02] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6]"
-              }`}
-            >
-              {name}
-              {node.type === "dir" ? "/" : ""}
-            </button>
-          ))}
-          <button
-            onClick={() => execRef.current("help")}
-            className="term-chip ml-auto border border-[#2b3a2f] bg-white/[0.02] px-3 py-1 text-[11px] text-[#a9c2ab] hover:border-[#4ade80]/70 hover:bg-[rgba(74,222,128,0.08)] hover:text-[#e6e6e6] sm:text-xs"
-          >
-            $ help
-          </button>
+      {/* --------------------------- certifications -------------------------- */}
+      <section id="certifications" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <SectionHeading kicker="Certifications" title="Credentials & Awards" />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {portfolioData.certifications.map((c) => (
+              <Reveal key={c.id} className="card flex flex-col p-7">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <Award className="h-6 w-6" />
+                </span>
+                <h3 className="font-display mt-5 text-lg font-bold leading-snug text-white">
+                  {c.title}
+                </h3>
+                <p className="mt-2 text-sm text-muted">
+                  {c.issuer} · {c.date}
+                </p>
+                {c.image && (
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    loading="lazy"
+                    className="mt-5 max-h-80 w-full rounded-2xl border border-line object-contain"
+                  />
+                )}
+              </Reveal>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* input */}
-        <form
-          className="flex shrink-0 items-center gap-2 border-t border-[#223528] bg-[#0a0d0b] px-3.5 py-3 transition-[border-color,box-shadow,background-color] duration-300 focus-within:border-[#22c55e]/50 focus-within:bg-[#0a100b] focus-within:shadow-[0_-12px_32px_-16px_rgba(74,222,128,0.25)] sm:px-6"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const v = value;
-            if (v.trim()) {
-              historyRef.current.push(v);
-              histIdxRef.current = historyRef.current.length;
-            }
-            setValue("");
-            execRef.current(v);
-          }}
-        >
-          <span className="text-[12.5px] sm:text-[13.5px]">
-            <Prompt path={pathStr} />
-          </span>
-          <input
-            ref={inputRef}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowUp") {
-                e.preventDefault();
-                if (histIdxRef.current > 0) {
-                  histIdxRef.current--;
-                  setValue(historyRef.current[histIdxRef.current] ?? "");
-                }
-              } else if (e.key === "ArrowDown") {
-                e.preventDefault();
-                if (histIdxRef.current < historyRef.current.length) {
-                  histIdxRef.current++;
-                  setValue(historyRef.current[histIdxRef.current] ?? "");
-                }
-              }
-            }}
-            className="w-full bg-transparent text-[12.5px] text-[#e6e6e6] caret-[#4ade80] outline-none sm:text-[13.5px]"
-            placeholder=""
-            aria-label="Terminal input"
-            autoComplete="off"
-            autoCapitalize="off"
-            spellCheck={false}
+      {/* ------------------------------ education ---------------------------- */}
+      <section id="education" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <SectionHeading kicker="Education" title="Education" />
+          <Reveal className="card mt-12 p-7 sm:p-9">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-start gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <GraduationCap className="h-6 w-6" />
+                </span>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-white">
+                    {portfolioData.education.degree}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-accent">
+                    {portfolioData.education.institution}
+                  </p>
+                </div>
+              </div>
+              <span className="rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+                {portfolioData.education.period}
+              </span>
+            </div>
+            <p className="mt-6 text-sm leading-relaxed text-muted">
+              {portfolioData.education.concurrentWork}
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              {portfolioData.education.campusActivities}
+            </p>
+            <div className="mt-6 rounded-2xl border border-line bg-ink-800/60 px-5 py-4">
+              <p className="text-sm leading-relaxed text-paper/90">
+                Currently pursuing{" "}
+                <span className="font-semibold text-white">MCA (2025–27)</span>
+                {" — "}Bangalore University, VSIMS Bengaluru.
+              </p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ------------------------------- contact ----------------------------- */}
+      <section id="contact" className="scroll-mt-24 py-16 sm:py-24">
+        <div className="mx-auto w-full max-w-4xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Contact"
+            title="Get in Touch"
+            sub="Fastest way to reach me: email or LinkedIn. I reply fast."
           />
-        </form>
-      </div>
-      <p className="mx-auto w-full max-w-6xl pt-2.5 text-center text-[11px] tracking-wide text-[#5f7263]">
-        © 2026 Guruprasad G · guruprasad@ubuntu — no GUI was harmed in the making of this
-        portfolio
-      </p>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2">
+            <Reveal className="card p-6">
+              <a href={`mailto:${info.email}`} className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <Mail className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                    Email
+                  </span>
+                  <span className="mt-1 block font-display text-base font-bold text-white">
+                    {info.email}
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+            <Reveal className="card p-6">
+              <a href={`tel:${info.phone.replace(/\s/g, "")}`} className="flex items-center gap-4">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <Phone className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                    Phone
+                  </span>
+                  <span className="mt-1 block font-display text-base font-bold text-white">
+                    {info.phone}
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+            <Reveal className="card p-6">
+              <a
+                href={info.github}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <GithubIcon className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                    GitHub
+                  </span>
+                  <span className="mt-1 block font-display text-base font-bold text-white">
+                    github.com/GuruPrasad403
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+            <Reveal className="card p-6">
+              <a
+                href={info.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-4"
+              >
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <LinkedinIcon className="h-6 w-6" />
+                </span>
+                <span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.18em] text-muted">
+                    LinkedIn
+                  </span>
+                  <span className="mt-1 block font-display text-base font-bold text-white">
+                    linkedin.com/in/guruprasad-g-react
+                  </span>
+                </span>
+              </a>
+            </Reveal>
+          </div>
+          <Reveal className="mt-8 text-center">
+            <a href={info.resumeUrl} target="_blank" rel="noreferrer" className="btn-primary">
+              <Download className="h-4 w-4" /> Download My Resume
+            </a>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* -------------------------------- footer ----------------------------- */}
+      <footer className="border-t border-line bg-ink-900/60">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-4 py-10 text-center sm:px-6">
+          <a href="#home" className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent-deep to-accent font-display text-sm font-extrabold text-white">
+              GG
+            </span>
+            <span className="font-display text-base font-bold text-white">Guruprasad G</span>
+          </a>
+          <p className="text-sm text-muted">
+            {info.title} · {info.company} · {info.location}
+          </p>
+          <div className="flex items-center gap-3">
+            <a
+              href={info.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent/60 hover:text-white"
+            >
+              <GithubIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={info.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent/60 hover:text-white"
+            >
+              <LinkedinIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={`mailto:${info.email}`}
+              aria-label="Email"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent/60 hover:text-white"
+            >
+              <Mail className="h-4 w-4" />
+            </a>
+          </div>
+          <p className="text-xs text-muted/70">© 2026 Guruprasad G. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }

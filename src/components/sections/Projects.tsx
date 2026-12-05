@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Github, ExternalLink, ArrowUpRight, ListChecks, X, Boxes } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import Reveal3D from "../ui/Reveal3D";
 import SectionAccent from "../three/SectionAccent";
@@ -27,7 +27,7 @@ export default function Projects() {
     threshold: 0.1,
   });
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -36,7 +36,7 @@ export default function Projects() {
     },
   };
 
-  const cardVariants = {
+  const cardVariants: Variants = {
     hidden: { opacity: 0, y: 48, rotateX: -16, scale: 0.96, transformPerspective: 1100 },
     visible: {
       opacity: 1,

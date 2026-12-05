@@ -1,5 +1,5 @@
 import { Award, Calendar, CheckCircle } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import Reveal3D from "../ui/Reveal3D";
 import SectionAccent from "../three/SectionAccent";
@@ -11,7 +11,7 @@ export default function Certifications() {
     threshold: 0.1,
   });
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -20,7 +20,7 @@ export default function Certifications() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 40, rotateX: -14, scale: 0.97, transformPerspective: 1100 },
     visible: {
       opacity: 1,

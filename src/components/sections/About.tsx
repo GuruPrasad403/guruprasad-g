@@ -1,5 +1,5 @@
 import { Award, Briefcase, Calendar, GraduationCap, Flame } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import Reveal3D from "../ui/Reveal3D";
 import SectionAccent from "../three/SectionAccent";
@@ -18,7 +18,7 @@ export default function About() {
     { label: "Primary Field", value: "Computer Applications (BCA)", icon: GraduationCap },
   ];
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -27,7 +27,7 @@ export default function About() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 48, rotateX: -16, scale: 0.96, transformPerspective: 1100 },
     visible: { opacity: 1, y: 0, rotateX: 0, scale: 1, transition: { duration: 0.6, ease: "easeOut" } },
   };

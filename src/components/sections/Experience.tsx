@@ -1,5 +1,5 @@
 import { Briefcase, Calendar, ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useInView } from "react-intersection-observer";
 import Reveal3D from "../ui/Reveal3D";
 import SectionAccent from "../three/SectionAccent";
@@ -11,7 +11,7 @@ export default function Experience() {
     threshold: 0.1,
   });
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
@@ -20,7 +20,7 @@ export default function Experience() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, x: -46, rotateY: 14, transformPerspective: 1100 },
     visible: {
       opacity: 1,
