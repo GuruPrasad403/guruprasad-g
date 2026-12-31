@@ -302,7 +302,7 @@ export default function Home() {
                 Stack of choice
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {["React", "Node.js", "TypeScript", "MongoDB", "AEM", "GenAI tooling"].map(
+                {["AEM", "HTML5", "CSS3", "JavaScript", "AI Agents", "Agentic AI"].map(
                   (s) => (
                     <span key={s} className="chip !px-3.5 !py-1.5 !text-sm !text-paper">
                       {s}
@@ -325,7 +325,7 @@ export default function Home() {
                 </p>
                 <p className="font-display mt-2 text-lg font-bold text-white">{info.leadership}</p>
                 <p className="mt-1 text-sm text-muted">
-                  Mentoring 30+ employees monthly on practical AI adoption.
+                  Engaging 10+ employees on practical AI adoption.
                 </p>
               </Reveal>
               <Reveal className="card p-6">
@@ -348,7 +348,7 @@ export default function Home() {
           <SectionHeading
             kicker="Skills"
             title="What I Work With"
-            sub="The technologies I use every day to build enterprise web experiences and full-stack products."
+            sub="My current work is AEM, HTML, CSS and JavaScript. React/MERN are from college and personal projects."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {portfolioData.skills.map((group) => (

@@ -92,7 +92,7 @@ export default function About() {
                     AI Champion &amp; Team Enablement
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Appointed as <strong className="text-violet-500 dark:text-violet-400">AI Champion</strong> at Indegene alongside core Web Development responsibilities. Engaged monthly with groups of <strong className="text-violet-500 dark:text-violet-400">30+ employees</strong> to evaluate daily workflows, conduct AI tool demonstrations, match practical Copilot/ROVO capabilities to engineering tasks, and coordinate permissions with IT to drive measurable efficiency gains across the organization.
+                    Appointed as <strong className="text-violet-500 dark:text-violet-400">AI Champion</strong> at Indegene alongside core Web Development responsibilities. Engaged with groups of <strong className="text-violet-500 dark:text-violet-400">10+ employees</strong> to evaluate daily workflows, conduct AI tool demonstrations, match practical Copilot/ROVO capabilities to engineering tasks, and coordinate permissions with IT to drive measurable efficiency gains across the organization.
                   </p>
                 </div>
               </div>
