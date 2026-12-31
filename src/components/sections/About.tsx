@@ -15,7 +15,7 @@ export default function About() {
     { label: "Years of Experience", value: `${portfolioData.personalInfo.yearsOfExperience}+`, icon: Calendar },
     { label: "Current Company", value: portfolioData.personalInfo.company, icon: Briefcase },
     { label: "Leadership Role", value: "AI Champion", icon: Award },
-    { label: "Notice Period", value: portfolioData.personalInfo.noticePeriod, icon: GraduationCap },
+    { label: "Location", value: portfolioData.personalInfo.location, icon: GraduationCap },
   ];
 
   const containerVariants: Variants = {

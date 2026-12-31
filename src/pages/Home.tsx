@@ -226,9 +226,6 @@ export default function Home() {
                 <MapPin className="h-4 w-4 text-accent" />
                 Ballari, Karnataka
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                Notice period: {info.noticePeriod}
-              </span>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#projects" className="btn-primary">
@@ -338,7 +335,6 @@ export default function Home() {
                 <p className="font-display mt-2 inline-flex items-center gap-2 text-lg font-bold text-white">
                   <MapPin className="h-5 w-5 text-accent" /> {info.location}
                 </p>
-                <p className="mt-1 text-sm text-muted">Notice period: {info.noticePeriod}</p>
               </Reveal>
             </div>
           </div>
@@ -651,7 +647,7 @@ export default function Home() {
           <SectionHeading
             kicker="Contact"
             title="Get in Touch"
-            sub="Fastest way to reach me: email or LinkedIn. Notice period: 30 days."
+            sub="Fastest way to reach me: email or LinkedIn."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             <Reveal className="card p-6">

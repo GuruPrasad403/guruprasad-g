@@ -170,7 +170,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 Let's discuss your next project, integration, or opening.
               </h3>
               <p className="text-sm text-slate-400 leading-relaxed font-sans">
-                I am actively open to Frontend Developer openings and collaborations. Notice period: 30 days. Drop me a line, and let's get building.
+                I am actively open to Frontend Developer openings and collaborations. Drop me a line, and let's get building.
               </p>
             </div>
 

@@ -63,7 +63,6 @@ export const portfolioData = {
     company: "Indegene Limited",
     email: "gajula.guruprasad07@gmail.com",
     phone: "+91 89516 57957",
-    noticePeriod: "30 days",
     github: "https://github.com/GuruPrasad403",
     linkedin: "https://www.linkedin.com/in/guruprasad-g-react/", // profile domain
     resumeUrl: "/reume/Guruprasad_G.pdf",
