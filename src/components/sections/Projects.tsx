@@ -168,7 +168,7 @@ export default function Projects() {
           </div>
           <p className="max-w-3xl text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-10">
             Adobe Experience Manager work from my role at Indegene — AstraZeneca oncology
-            brand and HCP (healthcare professional) websites where I configure and reuse existing AEM components to build pages and splash experiences.
+            brand and HCP (healthcare professional) websites where I configure and reuse AEM components to build pages and splash experiences.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 tilt-scene">

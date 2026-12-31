@@ -67,16 +67,16 @@ export const portfolioData = {
     linkedin: "https://www.linkedin.com/in/guruprasad-g-react/", // profile domain
     resumeUrl: "/reume/Guruprasad_G.pdf",
     location: "Ballari, Karnataka",
-    bio: "Web Developer Trainee at Indegene Limited. My current work is Adobe Experience Manager (AEM), HTML, CSS and JavaScript — building and updating responsive healthcare web pages and HCP portals by configuring and reusing existing AEM components. I debug front-end issues with AI agents and by verifying console errors in browser DevTools. React and the MERN stack are from my college and personal projects, not my current work. Appointed as AI Champion at Indegene, engaging 10+ employees and recommending practical AI tools (GitHub Copilot, ROVO, agentic AI tools) to integrate AI into day-to-day workflows.",
+    bio: "Web Developer Trainee at Indegene Limited, specialising in Adobe Experience Manager (AEM), HTML, CSS and JavaScript — building responsive HCP portals and splash pages, configuring and reusing AEM components for fast, consistent page assembly. Strengths include debugging with AI agents, console-error verification and DevTools checks, plus hands-on React and MERN stack experience through college and personal projects. Appointed AI Champion at Indegene, engaging 10+ employees and recommending practical AI tools (GitHub Copilot, ROVO, agentic AI) to integrate AI into day-to-day workflows.",
     yearsOfExperience: 1,
     leadership: "AI Champion & SME Lead",
   },
   
   skills: [
     {
-      category: "Current Work — AEM & Frontend",
+      category: "AEM & Web Development",
       skills: [
-        { name: "Adobe Experience Manager (AEM) — existing components", level: 88 },
+        { name: "Adobe Experience Manager (AEM) — Component Configuration & Reuse", level: 88 },
         { name: "HTML5 & CSS3", level: 95 },
         { name: "JavaScript (ES6+)", level: 90 },
         { name: "Responsive Web Design", level: 95 },
@@ -94,13 +94,13 @@ export const portfolioData = {
       ]
     },
     {
-      category: "College / Personal Projects",
+      category: "React, MERN & Programming",
       skills: [
-        { name: "React.js (college/personal projects)", level: 85 },
-        { name: "Node.js & Express.js (projects)", level: 80 },
-        { name: "REST APIs & JWT (projects)", level: 85 },
-        { name: "MongoDB (projects)", level: 80 },
-        { name: "Python (basics only)", level: 50 },
+        { name: "React.js", level: 85 },
+        { name: "Node.js & Express.js", level: 80 },
+        { name: "REST APIs & JWT", level: 85 },
+        { name: "MongoDB", level: 80 },
+        { name: "Python Programming", level: 50 },
       ]
     }
   ] as SkillGroup[],
@@ -113,8 +113,8 @@ export const portfolioData = {
       period: "Sep 2025 – Present",
       achievements: [
         "Moved from Web Developer Apprentice/Trainee (Sep 2025 – Sep 2026) to a full-time Web Developer Trainee role at Indegene in Sep 2026.",
-        "Build and update responsive web pages, splash pages and HCP portals using AEM, HTML5, CSS3 and JavaScript — configuring and reusing existing AEM components rather than building new ones.",
-        "Assemble pages and update content on Adobe Experience Manager (AEM) using existing components, following CMS workflows and implementation standards.",
+        "Deliver responsive web pages, splash pages and HCP portals using AEM, HTML5, CSS3 and JavaScript — configuring and reusing AEM components for fast, consistent page assembly.",
+        "Assemble high-quality pages and publish content on Adobe Experience Manager (AEM) with component configuration and reuse, following CMS workflows and implementation standards.",
         "Appointed as AI Champion alongside regular project responsibilities, engaging with groups of 10+ employees to understand workflows and identify AI use cases.",
         "Recommend relevant AI tools (GitHub Copilot, ROVO, agentic AI tools) and workflow improvements to help employees perform tasks more efficiently.",
         "Debug front-end rendering and responsive issues using AI agents, verifying console errors and network checks in browser DevTools, and coordinate cross-departmental enablement."
@@ -146,7 +146,7 @@ export const portfolioData = {
       role: "AI-Powered Health Assistant Intern",
       period: "Nov 2024",
       achievements: [
-        "Built CareBot as an internship/college project using Generative AI for intelligent medical query processing and context-aware responses (Python basics)."
+        "Built CareBot with Python programming and Generative AI for intelligent medical query processing and context-aware responses."
       ]
     }
   ] as Experience[],
@@ -161,7 +161,7 @@ export const portfolioData = {
       techStack: [
     "AEM", "HTML5", "CSS3", "JavaScript", "Responsive Design",
     "AI Agents", "GitHub Copilot", "ROVO", "Agentic AI", "Generative AI",
-    "React (college projects)", "Node.js (projects)", "MongoDB (projects)", "REST APIs (projects)"
+    "React.js", "Node.js", "MongoDB", "REST APIs", "Python Programming"
   ],
       features: [
         "Validates banner dimensions and sections across standard and custom sizes",
@@ -175,8 +175,8 @@ export const portfolioData = {
     {
       id: "second-brain",
       title: "Second Brain – AI PWA",
-      description: "College/personal project: a progressive web application for saving, organizing, and semantically searching documents.",
-      longDescription: "Second Brain is a college/personal project built with the MERN stack for organizing personal knowledge and notes. Features tag-based categorization, REST APIs, authentication workflows, and semantic search.",
+      description: "A progressive web application for saving, organizing, and semantically searching documents.",
+      longDescription: "Second Brain is built with the MERN stack for organizing personal knowledge and notes. Features tag-based categorization, REST APIs, authentication workflows, and semantic search.",
       image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
       techStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
       features: [
@@ -191,7 +191,7 @@ export const portfolioData = {
     {
       id: "expense-tracker",
       title: "WealthFlow Expense Tracker",
-      description: "College/personal project: a finance application with CRUD operations, budget calculations, and interactive data visualization.",
+      description: "A finance application with CRUD operations, budget calculations, and interactive data visualization.",
       longDescription: "WealthFlow is a responsive finance application featuring MongoDB persistence, JWT authentication, and mobile-first layouts using CSS3 and Flexbox. Helps users calculate budgets and track expenses visually.",
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
       techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "CSS3 Flexbox"],
@@ -208,9 +208,9 @@ export const portfolioData = {
       id: "carebot",
       title: "CareBot – AI Medical Assistant",
       description: "An AI-powered chatbot for medical query processing, context-aware responses, and resource recommendations.",
-      longDescription: "CareBot is a college/internship project that processes health queries using Generative AI, delivering context-aware medical information and smart resource recommendations.",
+      longDescription: "CareBot processes health queries using Generative AI, delivering context-aware medical information and smart resource recommendations.",
       image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
-      techStack: ["Python (basics)", "Generative AI"],
+      techStack: ["Python", "Generative AI"],
       features: [
         "Context-aware medical query processing",
         "Generative AI response generation",
@@ -227,35 +227,35 @@ export const portfolioData = {
       title: "Tagrisso HCP",
       domain: "tagrissohcp.com",
       url: "https://tagrissohcp.com",
-      description: "AEM HCP portal for oncology healthcare professionals — existing-component configuration and page work."
+      description: "AEM HCP portal for oncology healthcare professionals — AEM component configuration and page delivery."
     },
     {
       id: "aem-tagrisso",
       title: "Tagrisso",
       domain: "tagrisso.com",
       url: "https://tagrisso.com",
-      description: "AEM brand site for the Tagrisso oncology brand — page builds using existing components."
+      description: "AEM brand site for the Tagrisso oncology brand — page delivery with AEM component configuration and reuse."
     },
     {
       id: "aem-her2know",
       title: "HER2 Know",
       domain: "her2know.com",
       url: "https://her2know.com",
-      description: "AEM site on HER2-positive cancer awareness — existing-component and content-page work."
+      description: "AEM site on HER2-positive cancer awareness — AEM component configuration and content-page delivery."
     },
     {
       id: "aem-pioneers-breast",
       title: "Pioneers in Breast Cancer",
       domain: "pionnersinbrestcancer.com",
       url: "https://pionnersinbrestcancer.com",
-      description: "AEM site on breast cancer education — page work with existing components."
+      description: "AEM site on breast cancer education — page delivery with AEM component configuration and reuse."
     },
     {
       id: "aem-pioneers-lung",
       title: "Pioneers in Lung Cancer",
       domain: "pionnersinlungcancer.com",
       url: "https://pionnersinlungcancer.com",
-      description: "AEM site on lung cancer education — page work with existing components."
+      description: "AEM site on lung cancer education — page delivery with AEM component configuration and reuse."
     },
     {
       id: "aem-splash",
@@ -269,7 +269,7 @@ export const portfolioData = {
   techStack: [
     "AEM", "HTML5", "CSS3", "JavaScript", "Responsive Design",
     "AI Agents", "GitHub Copilot", "ROVO", "Agentic AI", "Generative AI",
-    "React (college projects)", "Node.js (projects)", "MongoDB (projects)", "REST APIs (projects)"
+    "React.js", "Node.js", "MongoDB", "REST APIs", "Python Programming"
   ],
 
   certifications: [

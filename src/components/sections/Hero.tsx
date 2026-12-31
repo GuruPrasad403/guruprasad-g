@@ -20,7 +20,7 @@ function webglAvailable(): boolean {
 const roles = [
   "Web Developer Trainee at Indegene",
   "AI Champion at Indegene",
-  "React & MERN Stack Developer",
+  "React & MERN Project Builder",
   "AEM Platform Specialist"
 ];
 
@@ -231,7 +231,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.72 }}
           >
-            Web Developer Trainee at Indegene building responsive HCP portals and healthcare pages with AEM, HTML, CSS and JavaScript, reusing existing AEM components — and an AI Champion helping teams ship faster with Copilot, ROVO and agentic AI tools.
+            Web Developer Trainee at Indegene building responsive HCP portals and healthcare pages with AEM, HTML, CSS and JavaScript, configuring and reusing AEM components — and an AI Champion helping teams ship faster with Copilot, ROVO and agentic AI tools.
           </motion.p>
 
           {/* CTA Buttons */}
