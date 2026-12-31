@@ -123,7 +123,7 @@ export default function Skills() {
               <ShieldCheck className="w-4 h-4 animate-pulse" />
             </div>
             <p className="text-xs text-slate-400 font-medium">
-              Every technology is thoroughly applied in production pipelines, Agile codebases, or active engineering projects.
+              Every technology is applied across healthcare page delivery, React and MERN-stack projects, and responsive quality checks.
             </p>
           </div>
           <span className="text-[10px] font-mono tracking-widest text-slate-600 dark:text-slate-500 uppercase">

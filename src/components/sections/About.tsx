@@ -14,8 +14,8 @@ export default function About() {
   const stats = [
     { label: "Years of Experience", value: `${portfolioData.personalInfo.yearsOfExperience}+`, icon: Calendar },
     { label: "Current Company", value: portfolioData.personalInfo.company, icon: Briefcase },
-    { label: "Leadership Role", value: "Backup POD Lead", icon: Award },
-    { label: "Primary Field", value: "Computer Applications (BCA)", icon: GraduationCap },
+    { label: "Leadership Role", value: "AI Champion", icon: Award },
+    { label: "Notice Period", value: portfolioData.personalInfo.noticePeriod, icon: GraduationCap },
   ];
 
   const containerVariants: Variants = {
@@ -72,7 +72,7 @@ export default function About() {
               variants={itemVariants}
               className="text-base text-slate-500 dark:text-slate-400 leading-relaxed"
             >
-              Beyond core software engineering in React.js, AEM, and Node.js, I take pride in bridging AI tools with day-to-day work tasks. As an appointed <strong className="text-violet-500 dark:text-violet-400 font-semibold">AI Champion at Indegene</strong>, I closely collaborate with team leads and team members to analyze daily operational friction points, recommend tailored AI solutions (GitHub Copilot, ROVO), and streamline access and permissions across internal departments.
+              Frontend development with React, JavaScript, HTML/CSS and responsive UI, plus Adobe Experience Manager (AEM) page assembly through component configuration and reuse. As an appointed <strong className="text-violet-500 dark:text-violet-400 font-semibold">AI Champion at Indegene</strong>, I engage 10+ employees on practical AI adoption, recommending GitHub Copilot and ROVO.
             </motion.p>
 
             {/* AI Champion Leadership Spotlight Card */}
@@ -92,7 +92,7 @@ export default function About() {
                     AI Champion &amp; Team Enablement
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Appointed as <strong className="text-violet-500 dark:text-violet-400">AI Champion</strong> at Indegene alongside core Web Development responsibilities. Engaged with groups of <strong className="text-violet-500 dark:text-violet-400">10+ employees</strong> to evaluate daily workflows, conduct AI tool demonstrations, match practical Copilot/ROVO capabilities to engineering tasks, and coordinate permissions with IT to drive measurable efficiency gains across the organization.
+                    Appointed as <strong className="text-violet-500 dark:text-violet-400">AI Champion</strong> at Indegene alongside core frontend responsibilities. Engaging <strong className="text-violet-500 dark:text-violet-400">10+ employees</strong> on practical AI adoption, recommending GitHub Copilot and ROVO to improve developer productivity.
                   </p>
                 </div>
               </div>
@@ -110,10 +110,10 @@ export default function About() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-2 flex items-center gap-1.5 font-mono">
-                    Career Milestone &amp; Ownership
+                    Current Role &amp; Ownership
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                    Successfully converted from <strong className="text-slate-900 dark:text-slate-100">Web Developer Apprentice/Trainee to full-time Web Developer Trainee</strong> at Indegene through consistent quality output, rapid debugging, enterprise AEM component delivery, and strong peer collaboration.
+                    Web Developer Trainee at <strong className="text-slate-900 dark:text-slate-100">Indegene Limited since Sep 2026</strong>, building responsive healthcare pages and HCP portals in AEM, HTML, CSS and JavaScript, with backup support for the lead and manager.
                   </p>
                 </div>
               </div>

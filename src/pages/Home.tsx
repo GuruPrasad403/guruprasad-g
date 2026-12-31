@@ -224,7 +224,10 @@ export default function Home() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="h-4 w-4 text-accent" />
-                Ballari, Karnataka, India
+                Ballari, Karnataka
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                Notice period: {info.noticePeriod}
               </span>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -302,7 +305,7 @@ export default function Home() {
                 Stack of choice
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {["AEM", "HTML5", "CSS3", "JavaScript", "AI Agents", "Agentic AI"].map(
+                {["React", "JavaScript", "HTML5", "CSS3", "Responsive UI", "AEM"].map(
                   (s) => (
                     <span key={s} className="chip !px-3.5 !py-1.5 !text-sm !text-paper">
                       {s}
@@ -325,7 +328,7 @@ export default function Home() {
                 </p>
                 <p className="font-display mt-2 text-lg font-bold text-white">{info.leadership}</p>
                 <p className="mt-1 text-sm text-muted">
-                  Engaging 10+ employees on practical AI adoption.
+                  Engaging 10+ employees on practical AI adoption, recommending GitHub Copilot and ROVO.
                 </p>
               </Reveal>
               <Reveal className="card p-6">
@@ -335,7 +338,7 @@ export default function Home() {
                 <p className="font-display mt-2 inline-flex items-center gap-2 text-lg font-bold text-white">
                   <MapPin className="h-5 w-5 text-accent" /> {info.location}
                 </p>
-                <p className="mt-1 text-sm text-muted">Karnataka, India</p>
+                <p className="mt-1 text-sm text-muted">Notice period: {info.noticePeriod}</p>
               </Reveal>
             </div>
           </div>
@@ -348,7 +351,7 @@ export default function Home() {
           <SectionHeading
             kicker="Skills"
             title="What I Work With"
-            sub="My current work is AEM, HTML, CSS and JavaScript. React/MERN are from college and personal projects."
+            sub="Frontend development with React, JavaScript, HTML/CSS and responsive UI, Adobe Experience Manager (AEM) page delivery, and MERN-stack project experience."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {portfolioData.skills.map((group) => (
@@ -424,7 +427,7 @@ export default function Home() {
           <SectionHeading
             kicker="Projects"
             title="Things I've Built"
-            sub="Full-stack products and tools — from enterprise QA automation to AI-powered apps."
+            sub="React and MERN-stack products, an installable PWA, and a Generative AI conversational assistant."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {portfolioData.projects.map((p) => (
@@ -629,14 +632,13 @@ export default function Home() {
             <p className="mt-6 text-sm leading-relaxed text-muted">
               {portfolioData.education.concurrentWork}
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              {portfolioData.education.campusActivities}
-            </p>
             <div className="mt-6 rounded-2xl border border-line bg-ink-800/60 px-5 py-4">
               <p className="text-sm leading-relaxed text-paper/90">
-                Currently pursuing{" "}
-                <span className="font-semibold text-white">MCA (2025–27)</span>
-                {" — "}Bangalore University, VSIMS Bengaluru.
+                <span className="font-semibold text-white">
+                  Master of Computer Applications (MCA)
+                </span>
+                {" — "}VSIMS, Nelamangala, Bangalore University. Pursuing, Semester 3 ·
+                Expected 2027.
               </p>
             </div>
           </Reveal>
@@ -649,7 +651,7 @@ export default function Home() {
           <SectionHeading
             kicker="Contact"
             title="Get in Touch"
-            sub="Fastest way to reach me: email or LinkedIn. I reply fast."
+            sub="Fastest way to reach me: email or LinkedIn. Notice period: 30 days."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
             <Reveal className="card p-6">

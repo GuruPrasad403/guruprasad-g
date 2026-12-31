@@ -18,10 +18,10 @@ function webglAvailable(): boolean {
 }
 
 const roles = [
+  "Frontend Developer",
   "Web Developer Trainee at Indegene",
   "AI Champion at Indegene",
-  "React & MERN Project Builder",
-  "AEM Platform Specialist"
+  "React & MERN Project Builder"
 ];
 
 export default function Hero() {
@@ -231,7 +231,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.72 }}
           >
-            Web Developer Trainee at Indegene building responsive HCP portals and healthcare pages with AEM, HTML, CSS and JavaScript, configuring and reusing AEM components — and an AI Champion helping teams ship faster with Copilot, ROVO and agentic AI tools.
+            Frontend Developer and Web Developer Trainee at Indegene building responsive healthcare pages and HCP portals in Adobe Experience Manager (AEM) with HTML, CSS and JavaScript — and an AI Champion engaging 10+ employees, recommending GitHub Copilot and ROVO.
           </motion.p>
 
           {/* CTA Buttons */}

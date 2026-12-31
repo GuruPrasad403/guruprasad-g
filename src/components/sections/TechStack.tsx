@@ -10,7 +10,6 @@ import { portfolioData } from "../../data/portfolioData";
 
 const iconFor = (name: string) => {
   const n = name.toLowerCase();
-  if (n.includes("typescript")) return FileCode2;
   if (n.includes("javascript")) return Braces;
   if (n.includes("react")) return Atom;
   if (n.includes("node")) return Server;
@@ -19,11 +18,10 @@ const iconFor = (name: string) => {
   if (n.includes("tailwind")) return Wind;
   if (n.includes("html") || n.includes("css")) return Globe;
   if (n.includes("rest")) return Globe;
-  if (n.includes("jwt")) return KeyRound;
   if (n.includes("aem")) return Boxes;
   if (n.includes("git")) return GitBranch;
   if (n.includes("copilot")) return Bot;
-  if (n.includes("genai") || n.includes("nlp")) return Sparkles;
+  if (n.includes("generative") || n.includes("ai agents")) return Sparkles;
   return Cpu;
 };
 

@@ -170,7 +170,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                 Let's discuss your next project, integration, or opening.
               </h3>
               <p className="text-sm text-slate-400 leading-relaxed font-sans">
-                I am actively open to Web Developer, AEM Developer and Frontend Developer openings and collaborations. Drop me a line, and let's get building.
+                I am actively open to Frontend Developer openings and collaborations. Notice period: 30 days. Drop me a line, and let's get building.
               </p>
             </div>
 
@@ -290,7 +290,7 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
                   className={`w-full px-4 py-3.5 rounded-xl border bg-white/50 dark:bg-slate-950/50 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50 transition-all ${
                     errors.subject ? "border-violet-500/50 focus:ring-violet-500/20" : "border-slate-200 dark:border-slate-800/80 focus:border-violet-500"
                   }`}
-                  placeholder="Opportunity: Web Developer Role"
+                  placeholder="Opportunity: Frontend Developer Role"
                 />
                 {errors.subject && (
                   <span className="text-[10px] font-semibold text-violet-500 tracking-wide font-mono block">

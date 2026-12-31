@@ -58,49 +58,70 @@ export interface Education {
 export const portfolioData = {
   personalInfo: {
     name: "Guruprasad G",
-    headline: "Web Developer | AEM, HTML, CSS & JavaScript",
+    headline: "Frontend Developer | React, JavaScript, HTML/CSS, Responsive UI, Adobe Experience Manager (AEM)",
     title: "Web Developer Trainee",
     company: "Indegene Limited",
     email: "gajula.guruprasad07@gmail.com",
-    phone: "+91 8951657957",
+    phone: "+91 89516 57957",
+    noticePeriod: "30 days",
     github: "https://github.com/GuruPrasad403",
     linkedin: "https://www.linkedin.com/in/guruprasad-g-react/", // profile domain
     resumeUrl: "/reume/Guruprasad_G.pdf",
     location: "Ballari, Karnataka",
-    bio: "Web Developer Trainee at Indegene Limited, specialising in Adobe Experience Manager (AEM), HTML, CSS and JavaScript — building responsive HCP portals and splash pages, configuring and reusing AEM components for fast, consistent page assembly. Strengths include debugging with AI agents, console-error verification and DevTools checks, plus hands-on React and MERN stack experience through college and personal projects. Appointed AI Champion at Indegene, engaging 10+ employees and recommending practical AI tools (GitHub Copilot, ROVO, agentic AI) to integrate AI into day-to-day workflows.",
-    yearsOfExperience: 1,
-    leadership: "AI Champion & SME Lead",
+    bio: "Frontend developer with 1.3+ years of work experience building responsive, user-friendly interfaces in HTML, CSS and JavaScript. Currently building and maintaining healthcare web pages and healthcare professional (HCP) portals in Adobe Experience Manager (AEM) at Indegene Limited, coordinating with leads, managers and content stakeholders. Built React applications and MERN-stack projects, including WealthFlow, a responsive expense tracker with REST APIs and a MongoDB backend. Troubleshoots front-end issues with browser DevTools and AI agents, and confirms each fix on the live page before release.",
+    yearsOfExperience: 1.3,
+    leadership: "AI Champion (appointed role)",
   },
   
-  skills: [
+skills: [
     {
-      category: "AEM & Web Development",
+      category: "Frontend",
       skills: [
-        { name: "Adobe Experience Manager (AEM) — Component Configuration & Reuse", level: 88 },
-        { name: "HTML5 & CSS3", level: 95 },
-        { name: "JavaScript (ES6+)", level: 90 },
+        { name: "React", level: 88 },
+        { name: "JavaScript (ES6+)", level: 92 },
+        { name: "HTML5", level: 95 },
+        { name: "CSS3", level: 95 },
         { name: "Responsive Web Design", level: 95 },
-        { name: "Page Assembly & Content Updates", level: 90 },
+        { name: "User-Friendly Interfaces", level: 92 },
+        { name: "Progressive Web Apps (PWA)", level: 85 },
       ]
     },
     {
-      category: "Debugging & AI Tools",
+      category: "Backend and APIs",
       skills: [
-        { name: "Debugging with AI Agents", level: 90 },
-        { name: "Console Error Verification (DevTools)", level: 90 },
-        { name: "Agentic AI & Generative AI Tools", level: 85 },
-        { name: "GitHub Copilot & ROVO", level: 95 },
-        { name: "UI Debugging & Code Quality", level: 90 },
+        { name: "MERN Stack (MongoDB, Express.js, Node.js)", level: 85 },
+        { name: "MongoDB", level: 82 },
+        { name: "Express.js", level: 82 },
+        { name: "Node.js", level: 82 },
+        { name: "REST APIs", level: 88 },
+        { name: "Python", level: 75 },
       ]
     },
     {
-      category: "React, MERN & Programming",
+      category: "CMS",
       skills: [
-        { name: "React.js", level: 85 },
-        { name: "Node.js & Express.js", level: 80 },
-        { name: "REST APIs & JWT", level: 85 },
-        { name: "MongoDB", level: 80 },
-        { name: "Python Programming", level: 50 },
+        { name: "Adobe Experience Manager (AEM)", level: 90 },
+        { name: "Component Configuration and Reuse", level: 90 },
+        { name: "Page Assembly", level: 92 },
+        { name: "Content Updates", level: 92 },
+      ]
+    },
+    {
+      category: "Debugging and Quality",
+      skills: [
+        { name: "Troubleshooting", level: 92 },
+        { name: "Browser DevTools (Console and Network)", level: 92 },
+        { name: "Console-Error Checks", level: 92 },
+        { name: "Cross-Device Responsive Checks", level: 95 },
+      ]
+    },
+    {
+      category: "AI Tools",
+      skills: [
+        { name: "AI Agents", level: 92 },
+        { name: "GitHub Copilot", level: 92 },
+        { name: "ROVO", level: 90 },
+        { name: "Generative AI", level: 88 },
       ]
     }
   ] as SkillGroup[],
@@ -110,118 +131,83 @@ export const portfolioData = {
       id: "exp1",
       company: "Indegene Limited",
       role: "Web Developer Trainee",
-      period: "Sep 2025 – Present",
+      period: "Sep 2026 – Present",
       achievements: [
-        "Moved from Web Developer Apprentice/Trainee (Sep 2025 – Sep 2026) to a full-time Web Developer Trainee role at Indegene in Sep 2026.",
-        "Deliver responsive web pages, splash pages and HCP portals using AEM, HTML5, CSS3 and JavaScript — configuring and reusing AEM components for fast, consistent page assembly.",
-        "Assemble high-quality pages and publish content on Adobe Experience Manager (AEM) with component configuration and reuse, following CMS workflows and implementation standards.",
-        "Appointed as AI Champion alongside regular project responsibilities, engaging with groups of 10+ employees to understand workflows and identify AI use cases.",
-        "Recommend relevant AI tools (GitHub Copilot, ROVO, agentic AI tools) and workflow improvements to help employees perform tasks more efficiently.",
-        "Debug front-end rendering and responsive issues using AI agents, verifying console errors and network checks in browser DevTools, and coordinate cross-departmental enablement."
+        "Build and maintain responsive web pages, splash pages and healthcare professional (HCP) portals in HTML, CSS and JavaScript, turning design requirements into clean, user-friendly interfaces.",
+        "Assemble AEM pages by configuring and reusing components across pages, and update content so pages stay consistent for content teams.",
+        "Build JavaScript-based interactive features, including navigation and in-page anchor and scroll behaviour.",
+        "Troubleshoot front-end bugs with AI agents to narrow down causes faster, then check console errors and network requests in browser DevTools and confirm each fix on the live page before delivery.",
+        "Test rendering and responsive behaviour across screen sizes, including sticky headers and scroll experiences. Re-check full pages after every fix, with close attention to detail across headers, sections and footers.",
+        "Coordinate with leads, managers and content stakeholders, sharing status, priorities and fix options in plain language.",
+        "Provide backup support for the lead and manager, adapting when priorities change.",
+        "AI Champion (appointed role): engage 10+ employees on practical AI adoption, recommending GitHub Copilot and ROVO to improve developer productivity."
       ]
     },
     {
       id: "exp2",
       company: "Digitide Solutions Limited",
-      role: "Customer Care Executive-Operations",
+      role: "Customer Care Executive, promoted to Subject Matter Expert",
       period: "Jun 2024 – Sep 2025",
       achievements: [
-        "Resolved 100+ customer queries per day while maintaining a 95% customer satisfaction rating.",
-        "Promoted to Subject Matter Expert (SME) within 8 months based on outstanding performance and deep product knowledge.",
-        "Mentored four training batches involving 80+ trainees and supported a 100% first-attempt certification pass rate."
-      ]
-    },
-    {
-      id: "exp4",
-      company: "trendypaper.com",
-      role: "Backend Operation",
-      period: "Jun 2023 – Mar 2025",
-      achievements: [
-        "Worked part-time on backend operations at trendypaper.com."
-      ]
-    },
-    {
-      id: "exp3",
-      company: "Aptpath",
-      role: "AI-Powered Health Assistant Intern",
-      period: "Nov 2024",
-      achievements: [
-        "Built CareBot with Python programming and Generative AI for intelligent medical query processing and context-aware responses."
+        "Resolved 100+ customer queries per day with 95% customer satisfaction.",
+        "Promoted to Subject Matter Expert within 8 months for consistent quality and dependable issue resolution.",
+        "Mentored 80+ trainees across 4 training batches, supporting first-attempt certification."
       ]
     }
   ] as Experience[],
 
   projects: [
     {
-      id: "banner-tool",
-      title: "Banner Validator & Screenshot Tool",
-      description: "A web tool that validates banner dimensions and sections, then auto-captures screenshots while scrolling the ISI content.",
-      longDescription: "The Banner Validator & Screenshot Tool checks banner creatives across standard sizes (300×250, 320×480, 728×90, 300×600 and custom), verifies dimensions and sections, plays slide animations first with the ISI pinned, and automatically captures slide frames and scrolling ISI screenshots at 2x scale. Built for fast, repeatable banner QA.",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-      techStack: [
-    "AEM", "HTML5", "CSS3", "JavaScript", "Responsive Design",
-    "AI Agents", "GitHub Copilot", "ROVO", "Agentic AI", "Generative AI",
-    "React.js", "Node.js", "MongoDB", "REST APIs", "Python Programming"
-  ],
-      features: [
-        "Validates banner dimensions and sections across standard and custom sizes",
-        "Auto-captures slide frames (one per slide) above ISI scroll frames",
-        "Slides play fully first with the ISI pinned, then freeze on slide 1 for ISI capture",
-        "Screenshots captured at 2x scale for crisp QA review"
-      ],
-      githubUrl: "https://github.com/GuruPrasad403/banner-tool",
-      liveUrl: "https://banner-tool-cs7k.onrender.com"
-    },
-    {
-      id: "second-brain",
-      title: "Second Brain – AI PWA",
-      description: "A progressive web application for saving, organizing, and semantically searching documents.",
-      longDescription: "Second Brain is built with the MERN stack for organizing personal knowledge and notes. Features tag-based categorization, REST APIs, authentication workflows, and semantic search.",
-      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB"],
-      features: [
-        "Semantic document search",
-        "Tag-based categorization and quick filtering",
-        "Secure user authentication with RESTful APIs",
-        "Offline-first PWA architecture"
-      ],
-      githubUrl: "https://github.com/GuruPrasad403/brainly",
-      liveUrl: "https://brainly-puce.vercel.app/"
-    },
-    {
       id: "expense-tracker",
       title: "WealthFlow Expense Tracker",
-      description: "A finance application with CRUD operations, budget calculations, and interactive data visualization.",
-      longDescription: "WealthFlow is a responsive finance application featuring MongoDB persistence, JWT authentication, and mobile-first layouts using CSS3 and Flexbox. Helps users calculate budgets and track expenses visually.",
+      description: "A personal-finance application with a responsive React interface and a dashboard-style layout for tracking expenses.",
+      longDescription: "Built a personal-finance application with a responsive React interface and a dashboard-style layout for tracking expenses, with MERN-stack backend services and REST APIs.",
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "CSS3 Flexbox"],
+      techStack: ["React", "Node.js", "Express.js", "MongoDB", "MERN Stack", "REST APIs"],
       features: [
-        "CRUD operations for income and expense logs",
-        "JWT-authenticated user sessions",
-        "Interactive budget calculation graphs",
-        "Mobile-first responsive design"
+        "Responsive React interface with a dashboard-style layout for tracking expenses",
+        "MERN-stack backend services for the expense tracker",
+        "REST APIs connecting the interface with the MongoDB backend",
+        "User-friendly layouts across phone and desktop screen sizes"
       ],
       githubUrl: "https://github.com/GuruPrasad403/tracker-ui",
       liveUrl: "https://tracker-ui-woad.vercel.app/"
     },
     {
+      id: "second-brain",
+      title: "Second Brain AI PWA",
+      description: "An installable, mobile-first PWA for capturing and organising knowledge, responsive across phone and desktop.",
+      longDescription: "Built an installable, mobile-first Progressive Web App (PWA) for capturing and organising knowledge, responsive across phone and desktop, with JavaScript-driven interactions.",
+      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+      techStack: ["Progressive Web App (PWA)", "JavaScript", "HTML5", "CSS3"],
+      features: [
+        "Installable, mobile-first PWA experience",
+        "Knowledge capture and organising flows",
+        "JavaScript-driven interactions across the interface",
+        "Responsive layouts for phone and desktop"
+      ],
+      githubUrl: "https://github.com/GuruPrasad403/brainly",
+      liveUrl: "https://brainly-puce.vercel.app/"
+    },
+    {
       id: "carebot",
-      title: "CareBot – AI Medical Assistant",
-      description: "An AI-powered chatbot for medical query processing, context-aware responses, and resource recommendations.",
-      longDescription: "CareBot processes health queries using Generative AI, delivering context-aware medical information and smart resource recommendations.",
+      title: "CareBot",
+      description: "A conversational assistant built with Python and Generative AI tools.",
+      longDescription: "Built a conversational assistant using Python and Generative AI tools, with structured prompts, response handling and error handling for a clear user experience.",
       image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80",
       techStack: ["Python", "Generative AI"],
       features: [
-        "Context-aware medical query processing",
-        "Generative AI response generation",
-                "Intelligent health resource recommendations"
+        "Conversational assistant experience",
+        "Structured prompts guiding each response",
+        "Response handling for clear, helpful answers",
+        "Error handling supporting a smooth user experience"
       ],
       githubUrl: "https://github.com/GuruPrasad403/chat-bot",
       liveUrl: "#"
     }
   ] as Project[],
 
-  aemProjects: [
+    aemProjects: [
     {
       id: "aem-tagrisso-hcp",
       title: "Tagrisso HCP",
@@ -267,57 +253,58 @@ export const portfolioData = {
   ],
 
   techStack: [
-    "AEM", "HTML5", "CSS3", "JavaScript", "Responsive Design",
-    "AI Agents", "GitHub Copilot", "ROVO", "Agentic AI", "Generative AI",
-    "React.js", "Node.js", "MongoDB", "REST APIs", "Python Programming"
+    "React", "JavaScript (ES6+)", "HTML5", "CSS3", "Responsive Web Design",
+    "Progressive Web Apps (PWA)", "Adobe Experience Manager (AEM)",
+    "MERN Stack", "MongoDB", "Express.js", "Node.js", "REST APIs", "Python",
+    "AI Agents", "GitHub Copilot", "ROVO", "Generative AI"
   ],
 
   certifications: [
     {
       id: "cert1",
       title: "Full Stack Developer Certification",
-      issuer: "100xDevs",
+      issuer: "100xDevs (online course)",
       date: "2024"
     },
     {
       id: "cert3",
-      title: "SPARK — Ignite Excellence (InTheGene Award)",
+      title: "InTheGene SPARK Certificate",
       issuer: "Indegene Limited",
-      date: "29 Sep 2026",
+      date: "Sep 2026",
       image: sparkCertificateDataUri
     }
   ] as Certification[],
 
   education: {
-    institution: "Shree Medha College, Sri Krishnadevaraya University",
-    degree: "Bachelor of Computer Applications (BCA)",
+    institution: "Shree Medha Degree College, VSKU Ballari",
+    degree: "Bachelor's Degree in Computer Applications (BCA)",
     period: "2022 – 2025",
-    concurrentWork: "During BCA, joined as a full-time Customer Care Executive-Operations at Digitide Solutions Limited, balancing full-time professional industry responsibilities alongside full-time degree coursework.",
-    campusActivities: "Actively organized and participated in college events, coordinating seamlessly with classmates, faculty, and guest speakers.",
+    concurrentWork: "88.6%, First Class Exemplary.",
+    campusActivities: "Master of Computer Applications (MCA), VSIMS, Nelamangala, Bangalore University — pursuing, Semester 3, expected 2027.",
     hackathons: [
       {
         id: "hack1",
-        title: "HACKB24 Inter-College Hackathon",
-        location: "BITM College, Ballari",
-        result: "2nd Runner Up (3rd Place)",
-        prize: "₹10,000 Cash Prize",
-        description: "Engineered a high-performance frontend architecture under strict hackathon deadlines, winning 2nd Runner Up against competitive teams.",
+        title: "HACKB24, BITM Ballari",
+        location: "BITM Ballari",
+        result: "2nd Runner-up",
+        prize: "₹10,000 Prize",
+        description: "HACKB24 at BITM Ballari: 2nd Runner-up with a ₹10,000 prize.",
         githubUrl: "https://github.com/GuruPrasad403/SYC/tree/final/frontend"
       },
       {
         id: "hack2",
         title: "0 to 100 Online Global Hackathon",
         location: "Virtual / Remote",
-        result: "Participant & Platform Builder",
-        description: "Developed a full-fledged web platform prototype. Successfully showcased project architecture via video demonstration.",
+        result: "Platform Builder",
+        description: "0 to 100 Online Global Hackathon: built a platform.",
         videoUrl: "https://drive.google.com/file/d/1apOVKJo9psfQpZHeILxfTpNUOUb3WeZ4/view?usp=sharing"
       },
       {
         id: "hack3",
-        title: "BGSCET National Level Hackathon",
+        title: "BGSCET National Hackathon",
         location: "BGS College of Engineering and Technology, Bengaluru",
-        result: "National Level Participant & Vidyaloop Builder",
-        description: "Engineered 'Vidyaloop' at BGSCET National Hackathon—an interactive educational platform enabling teachers to upload video lectures paired with automated transcripts.",
+        result: "Vidyaloop Builder",
+        description: "BGSCET National Hackathon: built Vidyaloop.",
         githubUrl: "https://github.com/pittiprince/Vidyaloop_hack"
       }
     ]
